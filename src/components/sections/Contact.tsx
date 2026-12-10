@@ -1,4 +1,4 @@
-import { FormEvent, useState } from 'react';
+import { type FormEvent, useState } from 'react';
 import { motion } from 'framer-motion';
 import { ArrowUpRight, Check, Send } from 'lucide-react';
 import { SOCIAL_LINKS } from '../../data/skills';
@@ -52,7 +52,6 @@ export function Contact() {
         </motion.div>
 
         <div className="mt-12 grid gap-10 md:grid-cols-12">
-          {/* Left Column: Direct Channels */}
           <div className="space-y-4 md:col-span-5">
             {SOCIAL_LINKS.map((item) => (
               <a
@@ -75,7 +74,6 @@ export function Contact() {
             ))}
           </div>
 
-          {/* Right Column: Message Form */}
           <form
             onSubmit={handleSubmit}
             className="space-y-5 rounded-2xl border border-[#D9C8B0] bg-[#D9C8B0]/30 p-7 md:col-span-7"

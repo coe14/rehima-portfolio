@@ -1,5 +1,5 @@
 import { motion } from 'framer-motion';
-import { ArrowDownRight, Github, Mail } from 'lucide-react';
+import { ArrowDownRight, GitBranch, Mail } from 'lucide-react';
 
 export function Hero() {
   return (
@@ -8,7 +8,6 @@ export function Hero() {
       className="border-b border-[#D9C8B0] bg-[#F6F0E6] px-6 py-20 text-[#29231F] sm:py-28"
     >
       <div className="mx-auto grid max-w-5xl items-center gap-12 md:grid-cols-12">
-        {/* Left Editorial Column */}
         <motion.div
           initial={{ opacity: 0, y: 16 }}
           animate={{ opacity: 1, y: 0 }}
@@ -44,7 +43,7 @@ export function Hero() {
               rel="noreferrer"
               className="inline-flex items-center gap-2 rounded-full border border-[#684B3A]/40 bg-[#D9C8B0]/40 px-5 py-3 text-xs font-medium uppercase tracking-widest text-[#29231F] transition hover:border-[#29231F] hover:bg-[#D9C8B0]"
             >
-              <Github className="h-4 w-4 text-[#684B3A]" />
+              <GitBranch className="h-4 w-4 text-[#684B3A]" />
               <span>GitHub</span>
             </a>
 
@@ -58,7 +57,6 @@ export function Hero() {
           </div>
         </motion.div>
 
-        {/* Right Editorial Monogram & Focus Card */}
         <motion.div
           initial={{ opacity: 0, y: 18 }}
           animate={{ opacity: 1, y: 0 }}

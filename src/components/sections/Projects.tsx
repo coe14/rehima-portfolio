@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { motion } from 'framer-motion';
-import { ArrowUpRight, CheckCircle2, Github } from 'lucide-react';
+import { ArrowUpRight, CheckCircle2, GitBranch } from 'lucide-react';
 import { PROJECTS } from '../../data/projects';
 
 const CATEGORIES = ['All', 'Full-Stack MERN', 'Frontend & Dashboard'] as const;
@@ -19,7 +19,6 @@ export function Projects() {
       className="border-b border-[#D9C8B0] bg-[#F6F0E6] px-6 py-20 text-[#29231F]"
     >
       <div className="mx-auto max-w-5xl">
-        {/* Section Header & Filter Buttons */}
         <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
           <div>
             <p className="text-xs font-medium uppercase tracking-[0.24em] text-[#B99A68]">
@@ -52,7 +51,6 @@ export function Projects() {
           </div>
         </div>
 
-        {/* Projects Grid */}
         <div className="mt-12 grid gap-8 md:grid-cols-2">
           {filteredProjects.map((project, index) => (
             <motion.article
@@ -77,7 +75,7 @@ export function Projects() {
                       aria-label={`${project.title} GitHub repository`}
                       className="inline-flex items-center gap-1 text-xs font-medium text-[#684B3A] transition hover:text-[#29231F]"
                     >
-                      <Github className="h-4 w-4" />
+                      <GitBranch className="h-4 w-4" />
                       <span>Code</span>
                     </a>
 
@@ -106,7 +104,6 @@ export function Projects() {
                   {project.description}
                 </p>
 
-                {/* Key Highlights */}
                 <ul className="mt-5 space-y-2 border-t border-[#684B3A]/15 pt-4">
                   {project.highlights.map((item) => (
                     <li
@@ -120,7 +117,6 @@ export function Projects() {
                 </ul>
               </div>
 
-              {/* Tech Stack Pills */}
               <div className="mt-6 flex flex-wrap gap-2 pt-4">
                 {project.techStack.map((tech) => (
                   <span
