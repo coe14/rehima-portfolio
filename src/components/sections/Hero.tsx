@@ -1,5 +1,5 @@
 import { motion } from "framer-motion";
-import { ArrowUpRight, Download, Linkedin } from "lucide-react";
+import { ArrowUpRight, Download } from "lucide-react";
 
 export function Hero() {
   return (
@@ -75,7 +75,14 @@ export function Hero() {
               rel="noreferrer"
               className="inline-flex items-center gap-1.5 transition hover:text-[#29231F]"
             >
-              <Linkedin className="h-4 w-4" />
+              <svg
+                viewBox="0 0 24 24"
+                fill="currentColor"
+                aria-hidden="true"
+                className="h-4 w-4"
+              >
+                <path d="M19 3A2 2 0 0 1 21 5V19A2 2 0 0 1 19 21H5A2 2 0 0 1 3 19V5A2 2 0 0 1 5 3H19ZM8.34 17.34V9.67H5.79V17.34H8.34ZM7.06 8.62C7.95 8.62 8.51 8.03 8.51 7.29C8.49 6.53 7.95 5.96 7.08 5.96C6.21 5.96 5.64 6.53 5.64 7.29C5.64 8.03 6.2 8.62 7.05 8.62H7.06ZM18.21 17.34V12.99C18.21 10.66 16.96 9.57 15.3 9.57C13.95 9.57 13.34 10.31 13 10.83V9.67H10.45C10.48 10.22 10.45 17.34 10.45 17.34H13V13.06C13 12.83 13.02 12.6 13.09 12.44C13.27 11.99 13.69 11.52 14.39 11.52C15.31 11.52 15.66 12.22 15.66 13.25V17.34H18.21Z" />
+              </svg>
               <span>LinkedIn</span>
             </a>
           </div>
