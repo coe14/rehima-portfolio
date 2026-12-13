@@ -1,6 +1,11 @@
 import { useState } from 'react';
 import { WelcomeIntro } from './components/common/WelcomeIntro';
 import { Navbar } from './components/common/Navbar';
+import { Hero } from './components/sections/Hero';
+import { About } from './components/sections/About';
+import { Projects } from './components/sections/Projects';
+import { Skills } from './components/sections/Skills';
+import { Contact } from './components/sections/Contact';
 import { Footer } from './components/common/Footer';
 
 export function App() {
@@ -12,10 +17,17 @@ export function App() {
         isVisible={showIntro}
         onFinish={() => setShowIntro(false)}
       />
+
       <Navbar />
-      <main className="p-10 text-center">
-        <p className="text-lg font-semibold">Layout Loaded</p>
+
+      <main>
+        <Hero />
+        <About />
+        <Projects />
+        <Skills />
+        <Contact />
       </main>
+
       <Footer />
     </div>
   );
