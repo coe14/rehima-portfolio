@@ -11,7 +11,7 @@ export function WelcomeIntro({ isVisible, onFinish }: WelcomeIntroProps) {
     if (!isVisible) return;
     const timer = setTimeout(() => {
       onFinish();
-    }, 2000);
+    }, 2200);
     return () => clearTimeout(timer);
   }, [isVisible, onFinish]);
 
@@ -21,15 +21,15 @@ export function WelcomeIntro({ isVisible, onFinish }: WelcomeIntroProps) {
         <motion.div
           initial={{ opacity: 1 }}
           exit={{ opacity: 0, y: -16 }}
-          transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
+          transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
           onClick={onFinish}
-          className="fixed inset-0 z-50 flex cursor-pointer flex-col items-center justify-center bg-[#F6F0E6] px-6 text-[#29231F]"
+          className="fixed inset-0 z-50 flex cursor-pointer flex-col items-center justify-center bg-[#F6F0E6] px-6 text-center text-[#29231F]"
         >
-          <div className="relative flex h-72 w-72 items-center justify-center sm:h-80 sm:w-80">
+          <div className="relative flex h-68 w-68 items-center justify-center sm:h-76 sm:w-76">
             <svg
               viewBox="0 0 320 320"
               className="h-full w-full text-[#B99A68]"
-              aria-label="Rehima Yesuf geometric emblem drawing"
+              aria-label="Rehima Yesuf geometric emblem"
             >
               {/* Outer circle */}
               <motion.circle
@@ -123,20 +123,26 @@ export function WelcomeIntro({ isVisible, onFinish }: WelcomeIntroProps) {
               <span className="font-serif text-3xl tracking-wide text-[#29231F]">
                 RY
               </span>
-              <span className="mt-1 font-mono text-[10px] uppercase tracking-[0.2em] text-[#29231F]/65">
-                MERN · AI
+              <span className="mt-1 font-mono text-[10px] uppercase tracking-[0.22em] text-[#29231F]/65">
+                CODE · CRAFT
               </span>
             </motion.div>
           </div>
 
-          <motion.p
-            initial={{ opacity: 0, y: 8 }}
+          {/* Attention-grabbing signature line */}
+          <motion.div
+            initial={{ opacity: 0, y: 10 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.45, delay: 1.0 }}
-            className="mt-3 font-mono text-xs uppercase tracking-[0.24em] text-[#29231F]/70"
+            transition={{ duration: 0.5, delay: 0.95 }}
+            className="mt-4 space-y-1.5"
           >
-            Rehima Yesuf · Portfolio
-          </motion.p>
+            <p className="font-mono text-[11px] font-medium uppercase tracking-[0.28em] text-[#29231F]/65">
+              Rehima Yesuf
+            </p>
+            <p className="font-serif text-lg italic tracking-normal text-[#29231F] sm:text-xl">
+              Turning bold ideas into thoughtful software.
+            </p>
+          </motion.div>
         </motion.div>
       )}
     </AnimatePresence>
