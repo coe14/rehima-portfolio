@@ -1,66 +1,134 @@
-import { motion } from 'framer-motion';
-import { Layers } from 'lucide-react';
-import { SKILL_CATEGORIES } from '../../data/skills';
+import { motion } from "framer-motion";
+
+interface SkillLink {
+  name: string;
+  url: string;
+}
+
+interface SkillCategory {
+  label: string;
+  items: SkillLink[];
+}
+
+const STACK_CATEGORIES: SkillCategory[] = [
+  {
+    label: "FRONTEND",
+    items: [
+      { name: "React", url: "https://react.dev/learn" },
+      { name: "TypeScript", url: "https://www.typescriptlang.org/docs/" },
+      { name: "JavaScript (ES6+)", url: "https://javascript.info/" },
+      { name: "Tailwind CSS", url: "https://tailwindcss.com/docs" },
+      { name: "Framer Motion", url: "https://motion.dev/docs/react" },
+      { name: "HTML5 & CSS3", url: "https://developer.mozilla.org/en-US/docs/Web" },
+    ],
+  },
+  {
+    label: "BACKEND & DATABASE",
+    items: [
+      { name: "Node.js", url: "https://nodejs.org/en/learn" },
+      { name: "Express.js", url: "https://expressjs.com/en/starter/installing.html" },
+      { name: "MongoDB", url: "https://www.mongodb.com/docs/" },
+      { name: "Mongoose", url: "https://mongoosejs.com/docs/guide.html" },
+      { name: "RESTful APIs", url: "https://restfulapi.net/" },
+      { name: "Python", url: "https://docs.python.org/3/tutorial/" },
+      { name: "Java", url: "https://dev.java/learn/" },
+    ],
+  },
+  {
+    label: "TOOLS & DEPLOYMENT",
+    items: [
+      { name: "Git", url: "https://git-scm.com/doc" },
+      { name: "GitHub", url: "https://docs.github.com/en/get-started" },
+      { name: "MongoDB Atlas", url: "https://www.mongodb.com/docs/atlas/" },
+      { name: "Postman", url: "https://learning.postman.com/docs/introduction/overview/" },
+      { name: "Vercel", url: "https://vercel.com/docs" },
+      { name: "VS Code", url: "https://code.visualstudio.com/docs" },
+    ],
+  },
+  {
+    label: "AI WORKFLOW",
+    items: [
+      { name: "AI-Assisted Engineering", url: "https://ai.google.dev/gemini-api/docs" },
+      { name: "Prompt Engineering", url: "https://ai.google.dev/gemini-api/docs/prompting-strategies" },
+      { name: "Rapid Prototyping", url: "https://react.dev/learn/thinking-in-react" },
+    ],
+  },
+];
 
 export function Skills() {
   return (
     <section
       id="skills"
-      className="border-b border-[#D9C8B0] bg-[#F6F0E6] px-6 py-20 text-[#29231F]"
+      className="relative border-t border-[#B99A68]/30 bg-[#F6F0E6] py-24 md:py-28"
     >
-      <div className="mx-auto max-w-5xl">
+      {/* Top subtle ornament */}
+      <div className="pointer-events-none absolute left-1/2 top-0 -translate-x-1/2 -translate-y-1/2 bg-[#F6F0E6] px-3">
+        <span className="block h-2.5 w-2.5 rotate-45 border border-[#B99A68]" />
+      </div>
+
+      <div className="mx-auto max-w-6xl px-6">
         <motion.div
-          initial={{ opacity: 0, y: 14 }}
+          initial={{ opacity: 0, y: 18 }}
           whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, amount: 0.2 }}
-          transition={{ duration: 0.5 }}
-          className="max-w-2xl"
+          viewport={{ once: true, amount: "some" }}
+          transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
+          className="grid gap-12 lg:grid-cols-12"
         >
-          <p className="text-xs font-medium uppercase tracking-[0.24em] text-[#B99A68]">
-            03 · Technical Stack
-          </p>
-          <h2 className="mt-3 text-3xl font-semibold tracking-tight text-[#29231F] sm:text-4xl">
-            Tools and technologies across the stack.
-          </h2>
-          <p className="mt-4 text-base leading-relaxed text-[#684B3A]">
-            From typed React interfaces to RESTful Express APIs, relational and document
-            databases, and mobile development.
-          </p>
+          {/* Left Editorial Column (No Arabic) */}
+          <div className="lg:col-span-4">
+            <p className="font-mono text-xs tracking-[0.2em] text-[#B99A68]">
+              03
+            </p>
+            <h2 className="mt-2 font-serif text-4xl font-normal tracking-tight text-[#29231F] sm:text-5xl">
+              Stack
+            </h2>
+            <p className="mt-3 text-xs leading-relaxed text-[#29231F]/65">
+              Click any technology to open its official documentation and learning guide.
+            </p>
+          </div>
+
+          {/* Right Categorized Rows */}
+          <div className="divide-y divide-[#B99A68]/25 lg:col-span-8">
+            {STACK_CATEGORIES.map((category, idx) => (
+              <div
+                key={category.label}
+                className={`grid gap-4 sm:grid-cols-12 ${
+                  idx === 0 ? "pb-7" : "py-7"
+                }`}
+              >
+                <div className="sm:col-span-4">
+                  <p className="font-mono text-xs uppercase tracking-[0.2em] text-[#29231F]/60">
+                    {category.label}
+                  </p>
+                </div>
+
+                <div className="flex flex-wrap gap-x-5 gap-y-3 sm:col-span-8">
+                  {category.items.map((skill) => (
+                    <a
+                      key={skill.name}
+                      href={skill.url}
+                      target="_blank"
+                      rel="noreferrer"
+                      title={`Open ${skill.name} official docs`}
+                      className="group inline-flex items-center gap-1.5 font-mono text-sm text-[#29231F]/85 transition hover:text-[#29231F]"
+                    >
+                      <span className="h-1.5 w-1.5 rounded-full bg-[#B99A68]/70 transition group-hover:scale-125 group-hover:bg-[#29231F]" />
+                      <span className="border-b border-transparent pb-0.5 group-hover:border-[#B99A68]">
+                        {skill.name}
+                      </span>
+                      <span
+                        aria-hidden="true"
+                        className="text-[11px] text-[#B99A68] opacity-0 transition group-hover:opacity-100"
+                      >
+                        ↗
+                      </span>
+                    </a>
+                  ))}
+                </div>
+              </div>
+            ))}
+          </div>
         </motion.div>
-
-        {/* Skill Category Grid */}
-        <div className="mt-12 grid gap-6 sm:grid-cols-2">
-          {SKILL_CATEGORIES.map((category, index) => (
-            <motion.div
-              key={category.title}
-              initial={{ opacity: 0, y: 16 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, amount: 0.15 }}
-              transition={{ duration: 0.45, delay: index * 0.08 }}
-              className="rounded-2xl border border-[#D9C8B0] bg-[#D9C8B0]/30 p-7 transition hover:border-[#B99A68]"
-            >
-              <div className="flex items-center gap-3 border-b border-[#684B3A]/15 pb-4">
-                <span className="flex h-9 w-9 items-center justify-center rounded-lg border border-[#B99A68]/70 bg-[#F6F0E6] text-[#684B3A]">
-                  <Layers className="h-4 w-4" />
-                </span>
-                <h3 className="text-lg font-semibold text-[#29231F]">
-                  {category.title}
-                </h3>
-              </div>
-
-              <div className="mt-5 flex flex-wrap gap-2.5">
-                {category.skills.map((skill) => (
-                  <span
-                    key={skill}
-                    className="rounded-full border border-[#D9C8B0] bg-[#F6F0E6] px-3.5 py-1.5 text-xs font-medium text-[#29231F] transition hover:border-[#684B3A]"
-                  >
-                    {skill}
-                  </span>
-                ))}
-              </div>
-            </motion.div>
-          ))}
-        </div>
       </div>
     </section>
   );
