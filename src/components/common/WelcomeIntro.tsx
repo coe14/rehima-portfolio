@@ -11,7 +11,7 @@ export function WelcomeIntro({ isVisible, onFinish }: WelcomeIntroProps) {
     if (!isVisible) return;
     const timer = setTimeout(() => {
       onFinish();
-    }, 2600);
+    }, 2000);
     return () => clearTimeout(timer);
   }, [isVisible, onFinish]);
 
@@ -20,104 +20,123 @@ export function WelcomeIntro({ isVisible, onFinish }: WelcomeIntroProps) {
       {isVisible && (
         <motion.div
           initial={{ opacity: 1 }}
-          exit={{ opacity: 0, y: -20 }}
-          transition={{ duration: 0.65, ease: [0.22, 1, 0.36, 1] }}
-          className="fixed inset-0 z-50 flex flex-col items-center justify-center bg-[#F6F0E6] px-6 text-center text-[#29231F]"
+          exit={{ opacity: 0, y: -16 }}
+          transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
+          onClick={onFinish}
+          className="fixed inset-0 z-50 flex cursor-pointer flex-col items-center justify-center bg-[#F6F0E6] px-6 text-[#29231F]"
         >
-          {/* Animated Monogram Circle + Stroke-Drawn RY */}
-          <div className="relative mb-5 flex h-20 w-20 items-center justify-center">
+          <div className="relative flex h-72 w-72 items-center justify-center sm:h-80 sm:w-80">
             <svg
-              viewBox="0 0 100 100"
-              className="h-full w-full overflow-visible"
-              aria-label="RY Monogram"
+              viewBox="0 0 320 320"
+              className="h-full w-full text-[#B99A68]"
+              aria-label="Rehima Yesuf geometric emblem drawing"
             >
-              {/* Subtle warm fill */}
+              {/* Outer circle */}
               <motion.circle
-                cx="50"
-                cy="50"
-                r="44"
-                fill="#B99A68"
-                initial={{ fillOpacity: 0 }}
-                animate={{ fillOpacity: 0.16 }}
-                transition={{ duration: 0.8, delay: 0.2 }}
-              />
-
-              {/* Animated outer border ring */}
-              <motion.circle
-                cx="50"
-                cy="50"
-                r="44"
+                cx="160"
+                cy="160"
+                r="142"
                 fill="none"
-                stroke="#B99A68"
-                strokeWidth="2.5"
-                strokeLinecap="round"
-                initial={{ pathLength: 0, rotate: -90 }}
-                animate={{ pathLength: 1, rotate: -90 }}
+                stroke="currentColor"
+                strokeOpacity="0.4"
+                strokeWidth="1.2"
+                initial={{ pathLength: 0 }}
+                animate={{ pathLength: 1 }}
                 transition={{ duration: 0.9, ease: "easeInOut" }}
-                style={{ transformOrigin: "50px 50px" }}
               />
 
-              {/* Letter R drawn with stroke motion */}
-              <motion.path
-                d="M 28 65 L 28 35 L 40 35 C 46 35 48 39 48 43.5 C 48 48 45 51 40 51 L 28 51 M 39 51 L 48 65"
+              {/* Inner circle */}
+              <motion.circle
+                cx="160"
+                cy="160"
+                r="116"
                 fill="none"
-                stroke="#29231F"
-                strokeWidth="4.2"
-                strokeLinecap="round"
-                strokeLinejoin="round"
-                initial={{ pathLength: 0, opacity: 0 }}
-                animate={{ pathLength: 1, opacity: 1 }}
-                transition={{ duration: 0.85, delay: 0.35, ease: "easeInOut" }}
+                stroke="currentColor"
+                strokeOpacity="0.55"
+                strokeWidth="1.2"
+                initial={{ pathLength: 0 }}
+                animate={{ pathLength: 1 }}
+                transition={{ duration: 0.85, delay: 0.15, ease: "easeInOut" }}
               />
 
-              {/* Letter Y drawn with stroke motion */}
-              <motion.path
-                d="M 55 35 L 64 50 L 73 35 M 64 50 L 64 65"
+              {/* Straight square */}
+              <motion.rect
+                x="78"
+                y="78"
+                width="164"
+                height="164"
                 fill="none"
-                stroke="#29231F"
-                strokeWidth="4.2"
-                strokeLinecap="round"
-                strokeLinejoin="round"
-                initial={{ pathLength: 0, opacity: 0 }}
-                animate={{ pathLength: 1, opacity: 1 }}
-                transition={{ duration: 0.75, delay: 0.85, ease: "easeInOut" }}
+                stroke="currentColor"
+                strokeOpacity="0.55"
+                strokeWidth="1.2"
+                initial={{ pathLength: 0 }}
+                animate={{ pathLength: 1 }}
+                transition={{ duration: 0.9, delay: 0.3, ease: "easeInOut" }}
               />
+
+              {/* Rotated diamond square */}
+              <motion.rect
+                x="78"
+                y="78"
+                width="164"
+                height="164"
+                transform="rotate(45 160 160)"
+                fill="none"
+                stroke="currentColor"
+                strokeOpacity="0.55"
+                strokeWidth="1.2"
+                initial={{ pathLength: 0 }}
+                animate={{ pathLength: 1 }}
+                transition={{ duration: 0.9, delay: 0.45, ease: "easeInOut" }}
+              />
+
+              {/* Four cardinal dots */}
+              {[
+                { cx: 160, cy: 18 },
+                { cx: 160, cy: 302 },
+                { cx: 18, cy: 160 },
+                { cx: 302, cy: 160 },
+              ].map((dot, index) => (
+                <motion.circle
+                  key={`${dot.cx}-${dot.cy}`}
+                  cx={dot.cx}
+                  cy={dot.cy}
+                  r="3.2"
+                  fill="currentColor"
+                  initial={{ scale: 0, opacity: 0 }}
+                  animate={{ scale: 1, opacity: 1 }}
+                  transition={{
+                    duration: 0.3,
+                    delay: 0.85 + index * 0.06,
+                  }}
+                />
+              ))}
             </svg>
+
+            {/* Center RY badge */}
+            <motion.div
+              initial={{ scale: 0.85, opacity: 0 }}
+              animate={{ scale: 1, opacity: 1 }}
+              transition={{ duration: 0.55, delay: 0.65, ease: "easeOut" }}
+              className="absolute flex h-36 w-36 flex-col items-center justify-center rounded-full border border-[#B99A68]/70 bg-[#EFE8DC] text-center shadow-sm"
+            >
+              <span className="font-serif text-3xl tracking-wide text-[#29231F]">
+                RY
+              </span>
+              <span className="mt-1 font-mono text-[10px] uppercase tracking-[0.2em] text-[#29231F]/65">
+                MERN · AI
+              </span>
+            </motion.div>
           </div>
 
-          {/* Subtitle */}
           <motion.p
-            initial={{ opacity: 0, y: 10 }}
+            initial={{ opacity: 0, y: 8 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 1.05, duration: 0.5 }}
-            className="text-[11px] font-medium uppercase tracking-[0.28em] text-[#29231F]/70"
+            transition={{ duration: 0.45, delay: 1.0 }}
+            className="mt-3 font-mono text-xs uppercase tracking-[0.24em] text-[#29231F]/70"
           >
-            REHIMA YESUF · FULL-STACK DEVELOPER
+            Rehima Yesuf · Portfolio
           </motion.p>
-
-          {/* Main Heading */}
-          <motion.h1
-            initial={{ opacity: 0, y: 12 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 1.25, duration: 0.55 }}
-            className="mt-2.5 text-2xl font-bold tracking-tight text-[#29231F] sm:text-4xl"
-          >
-            Editorial Systems &amp; Web Craft
-          </motion.h1>
-
-          {/* Enter Portfolio Button */}
-          <motion.button
-            type="button"
-            onClick={onFinish}
-            initial={{ opacity: 0, y: 10 }}
-            animate={{ opacity: 1, y: 0 }}
-            whileHover={{ scale: 1.03 }}
-            whileTap={{ scale: 0.97 }}
-            transition={{ delay: 1.45, duration: 0.45 }}
-            className="mt-6 rounded-full border border-[#B99A68] bg-[#B99A68]/20 px-6 py-2 text-xs font-semibold uppercase tracking-[0.18em] text-[#29231F] transition hover:bg-[#B99A68]/35"
-          >
-            Enter Portfolio
-          </motion.button>
         </motion.div>
       )}
     </AnimatePresence>
