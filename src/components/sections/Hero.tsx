@@ -94,12 +94,44 @@ export function Hero() {
           transition={{ duration: 0.6, delay: 0.12 }}
           className="lg:col-span-5"
         >
-          <div className="overflow-hidden rounded-3xl border border-[#B99A68]/60 bg-[#EFE8DC] p-4 shadow-sm">
-            <img
-              src="/src/assets/hero.png"
-              alt="Stylized illustration representing Rehima Yesuf"
-              className="h-80 w-full rounded-2xl object-cover sm:h-96"
-            />
+          <div className="rounded-3xl border border-[#B99A68]/60 bg-[#EFE8DC] p-8 shadow-sm">
+            <div className="flex items-center justify-between border-b border-[#B99A68]/40 pb-5">
+              <div className="flex h-12 w-12 items-center justify-center rounded-full border border-[#B99A68] bg-[#B99A68]/20 text-sm font-bold tracking-wider text-[#29231F]">
+                RY
+              </div>
+              <span className="rounded-full border border-[#B99A68]/60 bg-[#F6F0E6] px-3 py-1 text-xs font-medium text-[#29231F]/80">
+                Open to Internships
+              </span>
+            </div>
+
+            <div className="mt-6 space-y-4">
+              <div>
+                <p className="text-[11px] font-semibold uppercase tracking-[0.2em] text-[#29231F]/60">
+                  Core Stack
+                </p>
+                <p className="mt-1 text-sm font-semibold text-[#29231F]">
+                  MongoDB · Express · React · Node.js · TypeScript
+                </p>
+              </div>
+
+              <div>
+                <p className="text-[11px] font-semibold uppercase tracking-[0.2em] text-[#29231F]/60">
+                  Education
+                </p>
+                <p className="mt-1 text-sm font-semibold text-[#29231F]">
+                  BSc in Software Engineering (4th Year), Wollo University
+                </p>
+              </div>
+
+              <div>
+                <p className="text-[11px] font-semibold uppercase tracking-[0.2em] text-[#29231F]/60">
+                  Workflow
+                </p>
+                <p className="mt-1 text-sm font-semibold text-[#29231F]">
+                  AI-Assisted Full-Stack Architecture &amp; Clean UI
+                </p>
+              </div>
+            </div>
           </div>
         </motion.div>
       </div>
