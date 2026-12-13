@@ -8,6 +8,7 @@ import { Skills } from './components/sections/Skills';
 import { Contact } from './components/sections/Contact';
 import { Footer } from './components/common/Footer';
 import { Education } from "./components/sections/Education";
+
 export function App() {
   const [showIntro, setShowIntro] = useState(true);
 
@@ -25,6 +26,7 @@ export function App() {
         <About />
         <Projects />
         <Skills />
+        <Education />
         <Contact />
       </main>
 

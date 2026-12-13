@@ -27,7 +27,7 @@ const EDUCATION_ITEMS: EducationItem[] = [
   },
   {
     institution: "DEMERA · Skillsoft Percipio",
-    period: "2026",
+    period: "2025",
     program: "Sponsored Software Engineering & Cloud Computing Track",
     bullets: [
       "Completed structured industry-aligned modules in modern software development practices and cloud computing fundamentals.",
