@@ -49,7 +49,7 @@ const FEATURED_PROJECTS: FeaturedProject[] = [
       "MongoDB",
     ],
     category: "FULL_STACK",
-    repoUrl: "https://github.com/coe14",
+    repoUrl: "https://github.com/coe14?tab=repositories",
   },
   {
     id: "hudhud-restaurant",
@@ -74,7 +74,7 @@ const FEATURED_PROJECTS: FeaturedProject[] = [
       "Vercel",
     ],
     category: "FULL_STACK",
-    repoUrl: "https://github.com/coe14",
+    repoUrl: "https://github.com/coe14/hudhud-restaurant",
   },
   {
     id: "rim-car-rental",
@@ -91,7 +91,7 @@ const FEATURED_PROJECTS: FeaturedProject[] = [
     ],
     stack: ["React", "Express", "Mongoose", "MongoDB", "Node.js"],
     category: "FULL_STACK",
-    repoUrl: "https://github.com/coe14",
+    repoUrl: "https://github.com/coe14?tab=repositories",
   },
   {
     id: "merchant-pulse",
@@ -108,7 +108,7 @@ const FEATURED_PROJECTS: FeaturedProject[] = [
     ],
     stack: ["React", "TypeScript", "Tailwind CSS", "Vercel"],
     category: "SYSTEMS_UI",
-    repoUrl: "https://github.com/coe14",
+    repoUrl: "https://github.com/coe14/merchant-plus",
   },
 ];
 
@@ -119,7 +119,7 @@ const CATALOG_INDEX: CatalogProject[] = [
     title: "ML Clustering Comparison Suite",
     domain: "PYTHON ML",
     year: "2026",
-    url: "https://github.com/coe14",
+    url: "https://github.com/coe14?tab=repositories",
   },
   {
     id: "noor-clock",
@@ -127,7 +127,7 @@ const CATALOG_INDEX: CatalogProject[] = [
     title: "Noor — Digital Clock & Reminders",
     domain: "REACT UI",
     year: "2026",
-    url: "https://github.com/coe14",
+    url: "https://github.com/coe14?tab=repositories",
   },
   {
     id: "hotel-booking",
@@ -135,7 +135,7 @@ const CATALOG_INDEX: CatalogProject[] = [
     title: "Hotel Booking Interface",
     domain: "TAILWIND UI",
     year: "2026",
-    url: "https://github.com/coe14",
+    url: "https://github.com/coe14?tab=repositories",
   },
   {
     id: "java-auth-uml",
@@ -143,7 +143,7 @@ const CATALOG_INDEX: CatalogProject[] = [
     title: "Java Auth System (Factory, State, Singleton)",
     domain: "JAVA & UML",
     year: "2026",
-    url: "https://github.com/coe14",
+    url: "https://github.com/coe14?tab=repositories",
   },
 ];
 
@@ -187,7 +187,7 @@ export function Projects() {
           transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
           className="grid gap-12 lg:grid-cols-12"
         >
-          {/* Left Sticky Editorial Sidebar (No Arabic) */}
+          {/* Left Sticky Editorial Sidebar */}
           <div className="lg:col-span-4">
             <div className="space-y-6 lg:sticky lg:top-24">
               <div>
