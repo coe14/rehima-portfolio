@@ -35,12 +35,6 @@ export function About() {
             <h2 className="mt-2 font-serif text-4xl font-normal tracking-tight text-[#29231F] sm:text-5xl">
               About
             </h2>
-            <p
-              dir="rtl"
-              className="mt-4 pr-6 text-right font-serif text-lg text-[#29231F]/65 lg:pr-10"
-            >
-              نبذة
-            </p>
           </div>
 
           {/* Right Content Column */}
