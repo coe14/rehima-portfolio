@@ -1,136 +1,236 @@
+import { useEffect, useState } from "react";
 import { motion } from "framer-motion";
-import { ArrowUpRight, Download } from "lucide-react";
+
+function formatEatTime(date: Date): string {
+  return new Intl.DateTimeFormat("en-GB", {
+    timeZone: "Africa/Addis_Ababa",
+    hour: "2-digit",
+    minute: "2-digit",
+    hour12: false,
+  }).format(date);
+}
+
+const WORKFLOW_MODES = [
+  {
+    key: "BUILD",
+    label: "How I Build",
+    statement:
+      "I arrive with structure—turning messy ideas into clean MERN & TypeScript systems.",
+  },
+  {
+    key: "REFINE",
+    label: "How I Refine",
+    statement:
+      "I spot bottlenecks early, fix root causes cleanly, and polish every UI detail.",
+  },
+  {
+    key: "CURATE",
+    label: "What I Ship",
+    statement:
+      "Every curated build in this portfolio is tested, practical, and ready to scale.",
+  },
+] as const;
 
 export function Hero() {
+  const [eatTime, setEatTime] = useState<string>(() => formatEatTime(new Date()));
+  const [modeIndex, setModeIndex] = useState<number>(0);
+
+  useEffect(() => {
+    const interval = setInterval(() => {
+      setEatTime(formatEatTime(new Date()));
+    }, 30000);
+    return () => clearInterval(interval);
+  }, []);
+
+  const currentMode = WORKFLOW_MODES[modeIndex];
+
   return (
     <section
       id="home"
-      className="mx-auto max-w-6xl px-6 pb-20 pt-14 md:pb-28 md:pt-20"
+      className="mx-auto max-w-6xl px-6 pb-20 pt-12 md:pb-28 md:pt-16"
     >
       <div className="grid items-center gap-12 lg:grid-cols-12">
+        {/* Left Editorial Column */}
         <motion.div
           initial={{ opacity: 0, y: 18 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
           className="space-y-6 lg:col-span-7"
         >
-          <p className="text-xs font-semibold uppercase tracking-[0.24em] text-[#29231F]/70">
-            Rehima Yesuf · Full-Stack MERN Developer
+          <p className="font-mono text-xs uppercase tracking-[0.22em] text-[#111611]/75">
+            REMOTE-FIRST · {eatTime} EAT · OPEN TO INTERNSHIPS
           </p>
 
-          <h1 className="text-4xl font-bold leading-tight tracking-tight text-[#29231F] sm:text-5xl">
-            Full-Stack MERN Developer building practical web applications.
+          <h1 className="font-serif text-5xl font-normal leading-[1.08] tracking-tight text-[#111611] sm:text-6xl">
+            Rehima Yesuf
           </h1>
 
-          <p className="max-w-xl text-base leading-relaxed text-[#29231F]/80 sm:text-lg">
-            Fourth-year Software Engineering student at Wollo University crafting
-            responsive React, TypeScript, and Node.js systems with AI-assisted
-            workflows.
+          <p className="max-w-xl text-xl leading-snug text-[#111611]/90 sm:text-2xl">
+            Full-Stack MERN &amp; TypeScript Developer — AI-Assisted Web
+            Systems &amp; Clean UI
           </p>
 
-          <div className="flex flex-wrap items-center gap-3 pt-1">
-            <a
-              href="#projects"
-              className="inline-flex items-center gap-2 rounded-full bg-[#29231F] px-6 py-3 text-sm font-medium text-[#F6F0E6] transition hover:bg-[#29231F]/90"
-            >
-              View Projects
-              <ArrowUpRight className="h-4 w-4" />
-            </a>
+          {/* Interactive "Arriving, Refining & Curating" Statement */}
+          <div className="space-y-3 rounded-2xl border border-[#111611]/15 bg-[#DCECD0]/80 p-4 shadow-2xs">
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <span className="font-mono text-[11px] font-semibold uppercase tracking-[0.2em] text-[#2D5A27]">
+                CRAFT &amp; EXECUTION
+              </span>
 
-            <a
-              href="/Rehima_Yesuf_CV.pdf"
-              download
-              className="inline-flex items-center gap-2 rounded-full border border-[#B99A68] bg-[#F6F0E6] px-6 py-3 text-sm font-medium text-[#29231F] transition hover:bg-[#B99A68]/15"
+              <div className="flex flex-wrap items-center gap-1.5">
+                {WORKFLOW_MODES.map((mode, idx) => {
+                  const active = idx === modeIndex;
+                  return (
+                    <button
+                      key={mode.key}
+                      type="button"
+                      onClick={() => setModeIndex(idx)}
+                      className={`cursor-pointer rounded-full px-3 py-1 font-mono text-[11px] transition ${
+                        active
+                          ? "bg-[#111611] font-semibold text-[#E8F3E0]"
+                          : "bg-[#E8F3E0]/80 text-[#111611]/75 hover:bg-[#58B92B]/25 hover:text-[#111611]"
+                      }`}
+                    >
+                      {mode.label}
+                    </button>
+                  );
+                })}
+              </div>
+            </div>
+
+            <motion.p
+              key={currentMode.key}
+              initial={{ opacity: 0, y: 5 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.25 }}
+              className="text-sm leading-relaxed text-[#111611]/85"
             >
-              <Download className="h-4 w-4" />
-              Download CV
-            </a>
+              {currentMode.statement}
+            </motion.p>
           </div>
 
-          <div className="flex items-center gap-5 pt-2 text-sm text-[#29231F]/80">
+          <div className="border-t border-[#111611]/15 pt-5 text-sm leading-relaxed text-[#111611]/80">
+            <span className="mr-2 font-mono text-xs uppercase tracking-[0.2em] text-[#2D5A27]">
+              NOW
+            </span>
+            <span>
+              Building AfyaHomeCare &amp; rehima-portfolio · MERN Stack,
+              TypeScript &amp; Python ML · Women Students&apos; Forum Leader
+            </span>
+          </div>
+
+          <div className="flex flex-wrap items-center gap-6 pt-1 font-mono text-sm text-[#111611]">
             <a
               href="https://github.com/coe14"
               target="_blank"
               rel="noreferrer"
-              className="inline-flex items-center gap-1.5 transition hover:text-[#29231F]"
+              className="inline-flex items-center gap-1 border-b border-transparent pb-0.5 transition hover:border-[#111611]"
             >
-              <svg
-                viewBox="0 0 24 24"
-                fill="currentColor"
-                aria-hidden="true"
-                className="h-4 w-4"
-              >
-                <path
-                  fillRule="evenodd"
-                  clipRule="evenodd"
-                  d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0 1 12 6.844a9.59 9.59 0 0 1 2.504.337c1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.02 10.02 0 0 0 22 12.017C22 6.484 17.522 2 12 2Z"
-                />
-              </svg>
               <span>GitHub</span>
+              <span aria-hidden="true">↗</span>
             </a>
 
             <a
               href="https://www.linkedin.com/in/rehima-yesuf"
               target="_blank"
               rel="noreferrer"
-              className="inline-flex items-center gap-1.5 transition hover:text-[#29231F]"
+              className="inline-flex items-center gap-1 border-b border-transparent pb-0.5 transition hover:border-[#111611]"
             >
-              <svg
-                viewBox="0 0 24 24"
-                fill="currentColor"
-                aria-hidden="true"
-                className="h-4 w-4"
-              >
-                <path d="M19 3A2 2 0 0 1 21 5V19A2 2 0 0 1 19 21H5A2 2 0 0 1 3 19V5A2 2 0 0 1 5 3H19ZM8.34 17.34V9.67H5.79V17.34H8.34ZM7.06 8.62C7.95 8.62 8.51 8.03 8.51 7.29C8.49 6.53 7.95 5.96 7.08 5.96C6.21 5.96 5.64 6.53 5.64 7.29C5.64 8.03 6.2 8.62 7.05 8.62H7.06ZM18.21 17.34V12.99C18.21 10.66 16.96 9.57 15.3 9.57C13.95 9.57 13.34 10.31 13 10.83V9.67H10.45C10.48 10.22 10.45 17.34 10.45 17.34H13V13.06C13 12.83 13.02 12.6 13.09 12.44C13.27 11.99 13.69 11.52 14.39 11.52C15.31 11.52 15.66 12.22 15.66 13.25V17.34H18.21Z" />
-              </svg>
               <span>LinkedIn</span>
+              <span aria-hidden="true">↗</span>
+            </a>
+
+            <a
+              href="mailto:rehimayesuf49@gmail.com"
+              className="inline-flex items-center gap-1 border-b border-transparent pb-0.5 transition hover:border-[#111611]"
+            >
+              <span>Email</span>
+              <span aria-hidden="true">↗</span>
             </a>
           </div>
         </motion.div>
 
+        {/* Right High-Contrast Emblem Frame */}
         <motion.div
-          initial={{ opacity: 0, scale: 0.97 }}
+          initial={{ opacity: 0, scale: 0.96 }}
           animate={{ opacity: 1, scale: 1 }}
-          transition={{ duration: 0.6, delay: 0.12 }}
-          className="lg:col-span-5"
+          transition={{ duration: 0.65, delay: 0.1 }}
+          className="flex items-center justify-center lg:col-span-5"
         >
-          <div className="rounded-3xl border border-[#B99A68]/60 bg-[#EFE8DC] p-8 shadow-sm">
-            <div className="flex items-center justify-between border-b border-[#B99A68]/40 pb-5">
-              <div className="flex h-12 w-12 items-center justify-center rounded-full border border-[#B99A68] bg-[#B99A68]/20 text-sm font-bold tracking-wider text-[#29231F]">
+          <div className="relative flex h-72 w-72 items-center justify-center sm:h-80 sm:w-80">
+            {/* Distinct contrast aura */}
+            <div className="pointer-events-none absolute h-56 w-56 rounded-full bg-[#58B92B]/25 blur-2xl" />
+
+            <svg
+              viewBox="0 0 320 320"
+              className="h-full w-full"
+              aria-hidden="true"
+            >
+              {/* Outer bold dashed orbit */}
+              <circle
+                cx="160"
+                cy="160"
+                r="144"
+                fill="none"
+                stroke="#111611"
+                strokeOpacity="0.65"
+                strokeWidth="1.4"
+                strokeDasharray="7 5"
+              />
+
+              {/* Inner vibrant green accent ring */}
+              <circle
+                cx="160"
+                cy="160"
+                r="116"
+                fill="none"
+                stroke="#58B92B"
+                strokeOpacity="0.85"
+                strokeWidth="1.5"
+              />
+
+              {/* Upward triangle in deep ink */}
+              <polygon
+                points="160,34 269,223 51,223"
+                fill="none"
+                stroke="#111611"
+                strokeOpacity="0.55"
+                strokeWidth="1.2"
+              />
+
+              {/* Downward triangle in vivid green */}
+              <polygon
+                points="160,286 51,97 269,97"
+                fill="none"
+                stroke="#58B92B"
+                strokeOpacity="0.75"
+                strokeWidth="1.2"
+              />
+
+              {/* Six crisp contrast nodes */}
+              {[
+                { cx: 160, cy: 34 },
+                { cx: 269, cy: 97 },
+                { cx: 269, cy: 223 },
+                { cx: 160, cy: 286 },
+                { cx: 51, cy: 223 },
+                { cx: 51, cy: 97 },
+              ].map((pt) => (
+                <g key={`${pt.cx}-${pt.cy}`}>
+                  <circle cx={pt.cx} cy={pt.cy} r="5.5" fill="#111611" />
+                  <circle cx={pt.cx} cy={pt.cy} r="2.5" fill="#58B92B" />
+                </g>
+              ))}
+            </svg>
+
+            {/* Center RY Monogram Disc with strong contrast */}
+            <div className="absolute flex h-36 w-36 flex-col items-center justify-center rounded-full border-2 border-[#111611] bg-[#DCECD0] text-center shadow-lg">
+              <span className="font-serif text-3xl font-medium tracking-wider text-[#111611]">
                 RY
-              </div>
-              <span className="rounded-full border border-[#B99A68]/60 bg-[#F6F0E6] px-3 py-1 text-xs font-medium text-[#29231F]/80">
-                Open to Internships
               </span>
-            </div>
-
-            <div className="mt-6 space-y-4">
-              <div>
-                <p className="text-[11px] font-semibold uppercase tracking-[0.2em] text-[#29231F]/60">
-                  Core Stack
-                </p>
-                <p className="mt-1 text-sm font-semibold text-[#29231F]">
-                  MongoDB · Express · React · Node.js · TypeScript
-                </p>
-              </div>
-
-              <div>
-                <p className="text-[11px] font-semibold uppercase tracking-[0.2em] text-[#29231F]/60">
-                  Education
-                </p>
-                <p className="mt-1 text-sm font-semibold text-[#29231F]">
-                  BSc in Software Engineering (4th Year), Wollo University
-                </p>
-              </div>
-
-              <div>
-                <p className="text-[11px] font-semibold uppercase tracking-[0.2em] text-[#29231F]/60">
-                  Workflow
-                </p>
-                <p className="mt-1 text-sm font-semibold text-[#29231F]">
-                  AI-Assisted Full-Stack Architecture &amp; Clean UI
-                </p>
-              </div>
+              <span className="mt-1 rounded-full bg-[#111611] px-2.5 py-0.5 font-mono text-[9px] font-semibold uppercase tracking-[0.2em] text-[#E8F3E0]">
+                FULL-STACK
+              </span>
             </div>
           </div>
         </motion.div>
