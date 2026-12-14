@@ -8,6 +8,7 @@ interface FeaturedProject {
   id: string;
   num: string;
   title: string;
+  repoName: string;
   category: Exclude<ProjectFilter, "ALL">;
   meta: string;
   tagline: string;
@@ -23,6 +24,7 @@ interface CatalogProject {
   id: string;
   num: string;
   title: string;
+  repoName: string;
   tag: string;
   year: string;
   repoUrl: string;
@@ -34,6 +36,7 @@ const FEATURED_PROJECTS: FeaturedProject[] = [
     id: "afyahomecare",
     num: "01",
     title: "AfyaHomeCare",
+    repoName: "coe14/afya-home-care",
     category: "MERN",
     meta: "FULL-STACK · 2026 · HOME HEALTHCARE PLATFORM",
     tagline:
@@ -52,7 +55,7 @@ const FEATURED_PROJECTS: FeaturedProject[] = [
       "Express",
       "MongoDB",
     ],
-    repoUrl: "https://github.com/coe14",
+    repoUrl: "https://github.com/coe14?tab=repositories",
     demoUrl: "https://github.com/coe14?tab=repositories",
     demoLabel: "Project Demo",
   },
@@ -60,6 +63,7 @@ const FEATURED_PROJECTS: FeaturedProject[] = [
     id: "hudhud-restaurant",
     num: "02",
     title: "HUDHUD Restaurant",
+    repoName: "coe14/hudhud-restaurant",
     category: "MERN",
     meta: "FULL-STACK · 2026 · ONLINE ORDERING WEB APP",
     tagline:
@@ -87,6 +91,7 @@ const FEATURED_PROJECTS: FeaturedProject[] = [
     id: "rim-car-rental",
     num: "03",
     title: "RIM Car Rental",
+    repoName: "coe14/car-rental-app",
     category: "MERN",
     meta: "FULL-STACK · 2026 · VEHICLE RENTAL SYSTEM",
     tagline:
@@ -98,7 +103,7 @@ const FEATURED_PROJECTS: FeaturedProject[] = [
       "Created a clean React interface for inspecting vehicles and managing rental bookings.",
     ],
     stack: ["React", "Express", "Mongoose", "MongoDB", "Node.js"],
-    repoUrl: "https://github.com/coe14",
+    repoUrl: "https://github.com/coe14?tab=repositories",
     demoUrl: "https://github.com/coe14?tab=repositories",
     demoLabel: "Project Demo",
   },
@@ -106,6 +111,7 @@ const FEATURED_PROJECTS: FeaturedProject[] = [
     id: "merchant-pulse",
     num: "04",
     title: "Merchant Pulse",
+    repoName: "coe14/merchant-plus",
     category: "DASHBOARDS",
     meta: "SYSTEMS & UI · 2026 · OPERATIONS DASHBOARD",
     tagline:
@@ -128,36 +134,40 @@ const CATALOG_PROJECTS: CatalogProject[] = [
     id: "ml-clustering",
     num: "05",
     title: "ML Clustering Comparison Suite",
+    repoName: "VDpt/MLAlgorithms",
     tag: "PYTHON ML",
     year: "2026",
-    repoUrl: "https://github.com/coe14",
-    demoUrl: "https://github.com/coe14?tab=repositories",
+    repoUrl: "https://github.com/VDpt/MLAlgorithms",
+    demoUrl: "https://github.com/VDpt/MLAlgorithms",
   },
   {
     id: "noor-reminders",
     num: "06",
     title: "Noor — Digital Clock & Reminders",
+    repoName: "coe14/noor-reminders",
     tag: "REACT UI",
     year: "2026",
-    repoUrl: "https://github.com/coe14",
+    repoUrl: "https://github.com/coe14?tab=repositories",
     demoUrl: "https://github.com/coe14?tab=repositories",
   },
   {
     id: "hotel-booking-ui",
     num: "07",
     title: "Hotel Booking Interface",
+    repoName: "coe14/hotel-booking-ui",
     tag: "TAILWIND UI",
     year: "2026",
-    repoUrl: "https://github.com/coe14",
+    repoUrl: "https://github.com/coe14?tab=repositories",
     demoUrl: "https://github.com/coe14?tab=repositories",
   },
   {
     id: "java-auth-system",
     num: "08",
     title: "Java Auth System (Factory, State, Singleton)",
+    repoName: "coe14/java-auth-system",
     tag: "JAVA & UML",
     year: "2026",
-    repoUrl: "https://github.com/coe14",
+    repoUrl: "https://github.com/coe14?tab=repositories",
     demoUrl: "https://github.com/coe14?tab=repositories",
   },
 ];
@@ -274,6 +284,10 @@ export function Projects() {
                   </span>
                 </div>
 
+                <p className="font-mono text-xs text-[#2D6A4F]">
+                  Repo: {project.repoName}
+                </p>
+
                 <p className="border-l-2 border-[#B99A68] pl-4 font-serif text-lg leading-snug text-[#29231F]">
                   {project.tagline}
                 </p>
@@ -317,7 +331,7 @@ export function Projects() {
                   <button
                     type="button"
                     onClick={() => setPreviewProject(project)}
-                    className="inline-flex cursor-pointer items-center gap-2 rounded-full border border-[#B99A68] bg-[#29231F] px-4 py-2 text-[#F6F0E6] transition hover:bg-[#2D6A4F] hover:border-[#2D6A4F]"
+                    className="inline-flex cursor-pointer items-center gap-2 rounded-full border border-[#B99A68] bg-[#29231F] px-4 py-2 text-[#F6F0E6] transition hover:border-[#2D6A4F] hover:bg-[#2D6A4F]"
                   >
                     <ExternalLink className="h-3.5 w-3.5" />
                     <span>{project.demoLabel}</span>
@@ -341,13 +355,18 @@ export function Projects() {
                     key={item.id}
                     className="flex flex-col justify-between gap-3 py-4 transition hover:bg-[#EFE8DC]/50 sm:flex-row sm:items-center sm:px-3"
                   >
-                    <div className="flex items-baseline gap-3">
-                      <span className="font-mono text-xs text-[#B99A68]">
-                        {item.num}
-                      </span>
-                      <span className="font-serif text-lg text-[#29231F]">
-                        {item.title}
-                      </span>
+                    <div className="space-y-0.5">
+                      <div className="flex items-baseline gap-3">
+                        <span className="font-mono text-xs text-[#B99A68]">
+                          {item.num}
+                        </span>
+                        <span className="font-serif text-lg text-[#29231F]">
+                          {item.title}
+                        </span>
+                      </div>
+                      <p className="pl-7 font-mono text-[11px] text-[#29231F]/60">
+                        {item.repoName}
+                      </p>
                     </div>
 
                     <div className="flex flex-wrap items-center gap-4 font-mono text-xs text-[#29231F]/70">
@@ -399,6 +418,9 @@ export function Projects() {
                 <h3 className="mt-1 font-serif text-2xl text-[#29231F]">
                   {previewProject.title}
                 </h3>
+                <p className="mt-0.5 font-mono text-xs text-[#2D6A4F]">
+                  {previewProject.repoName}
+                </p>
               </div>
               <button
                 type="button"
