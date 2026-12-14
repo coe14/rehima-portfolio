@@ -1,21 +1,13 @@
-import { useState, type FormEvent } from "react";
+import { useState } from "react";
 import { motion } from "framer-motion";
-import {
-  ArrowUpRight,
-  Check,
-  Copy,
-  Github,
-  Linkedin,
-  Mail,
-  Send,
-} from "lucide-react";
+import { ArrowUpRight, Check, Copy, Mail, Send } from "lucide-react";
 
 interface ContactChannel {
   id: string;
   label: string;
   value: string;
   href: string;
-  icon: "github" | "linkedin" | "telegram" | "email";
+  kind: "github" | "linkedin" | "telegram" | "email";
 }
 
 const CHANNELS: ContactChannel[] = [
@@ -24,42 +16,56 @@ const CHANNELS: ContactChannel[] = [
     label: "GITHUB",
     value: "@coe14",
     href: "https://github.com/coe14",
-    icon: "github",
+    kind: "github",
   },
   {
     id: "linkedin",
     label: "LINKEDIN",
     value: "Rehima Yesuf",
     href: "https://www.linkedin.com/in/rehima-yesuf",
-    icon: "linkedin",
+    kind: "linkedin",
   },
   {
     id: "telegram",
     label: "TELEGRAM",
     value: "@Dvp_272022",
     href: "https://t.me/Dvp_272022",
-    icon: "telegram",
+    kind: "telegram",
   },
   {
     id: "email",
     label: "EMAIL",
     value: "rehimayesuf49@gmail.com",
     href: "mailto:rehimayesuf49@gmail.com",
-    icon: "email",
+    kind: "email",
   },
 ];
 
-function ChannelIcon({ type }: { type: ContactChannel["icon"] }) {
-  switch (type) {
-    case "github":
-      return <Github className="h-4 w-4 text-[#29231F]" />;
-    case "linkedin":
-      return <Linkedin className="h-4 w-4 text-[#29231F]" />;
-    case "telegram":
-      return <Send className="h-4 w-4 text-[#29231F]" />;
-    case "email":
-      return <Mail className="h-4 w-4 text-[#29231F]" />;
+function ChannelBadgeIcon({ kind }: { kind: ContactChannel["kind"] }) {
+  if (kind === "email") {
+    return <Mail className="h-4 w-4 text-[#29231F]" aria-hidden="true" />;
   }
+  if (kind === "telegram") {
+    return <Send className="h-4 w-4 text-[#29231F]" aria-hidden="true" />;
+  }
+  if (kind === "github") {
+    return (
+      <span
+        aria-hidden="true"
+        className="font-mono text-xs font-bold text-[#29231F]"
+      >
+        GH
+      </span>
+    );
+  }
+  return (
+    <span
+      aria-hidden="true"
+      className="font-mono text-xs font-bold text-[#29231F]"
+    >
+      IN
+    </span>
+  );
 }
 
 export function Contact() {
@@ -79,7 +85,7 @@ export function Contact() {
     }
   };
 
-  const handleSubmit = (e: FormEvent<HTMLFormElement>) => {
+  const handleSubmit = (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     if (!name.trim() || !email.trim() || !message.trim()) return;
 
@@ -171,13 +177,13 @@ export function Contact() {
                   <a
                     key={item.id}
                     href={item.href}
-                    target={item.id === "email" ? undefined : "_blank"}
-                    rel={item.id === "email" ? undefined : "noreferrer"}
+                    target={item.kind === "email" ? undefined : "_blank"}
+                    rel={item.kind === "email" ? undefined : "noreferrer"}
                     className="group flex items-center justify-between rounded-2xl border border-[#B99A68]/35 bg-[#EFE8DC]/85 p-4 transition duration-200 hover:-translate-y-0.5 hover:border-[#29231F] hover:bg-[#EFE8DC]"
                   >
-                    <div className="flex items-center gap-3 min-w-0">
+                    <div className="flex min-w-0 items-center gap-3">
                       <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-[#B99A68]/40 bg-[#F6F0E6]">
-                        <ChannelIcon type={item.icon} />
+                        <ChannelBadgeIcon kind={item.kind} />
                       </span>
                       <div className="min-w-0">
                         <p className="font-mono text-[10px] uppercase tracking-[0.2em] text-[#B99A68]">
@@ -189,7 +195,7 @@ export function Contact() {
                       </div>
                     </div>
 
-                    <ArrowUpRight className="h-4 w-4 shrink-0 text-[#29231F]/60 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-[#29231F]" />
+                    <ArrowUpRight className="h-4 w-4 shrink-0 text-[#29231F]/60 transition-transform duration-200 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-[#29231F]" />
                   </a>
                 ))}
               </div>
