@@ -1,110 +1,108 @@
 import { useEffect, useState } from "react";
 import { motion } from "framer-motion";
 
-interface DiceFace {
+interface DiceSide {
   id: string;
   pipCount: number;
-  label: string;
+  sideName: string;
+  matchedCount: number;
   title: string;
   detail: string;
-  matchedSides: number;
-  rotateX: number;
-  rotateY: number;
+  rotX: number;
+  rotY: number;
 }
 
-const DICE_FACES: DiceFace[] = [
+const SIX_SIDES: DiceSide[] = [
   {
     id: "01",
     pipCount: 8,
-    label: "01 · DIAGNOSE (1/4 SIDES)",
-    title: "Isolate the Core Bottleneck",
+    sideName: "FRONT",
+    matchedCount: 1,
+    title: "Clarify the Core Problem",
     detail:
-      "I break complex symptoms down to their root cause and align the first foundation edge.",
-    matchedSides: 1,
-    rotateX: 0,
-    rotateY: 0,
+      "I define the real problem and requirements before writing code so side 1 locks in cleanly.",
+    rotX: 18,
+    rotY: 24,
   },
   {
     id: "02",
     pipCount: 9,
-    label: "02 · ARCHITECT (2/4 SIDES)",
-    title: "Map Data & API Boundaries",
+    sideName: "RIGHT",
+    matchedCount: 2,
+    title: "Structure Data & APIs",
     detail:
-      "I structure clean MongoDB schemas, Express routes, and TypeScript contracts so two sides lock in.",
-    matchedSides: 2,
-    rotateX: 0,
-    rotateY: -90,
+      "I design predictable schemas, routes, and TypeScript types—aligning the second side.",
+    rotX: 18,
+    rotY: -66,
   },
   {
     id: "03",
     pipCount: 10,
-    label: "03 · ENGINEER (3/4 SIDES)",
-    title: "Build Responsive UI & Logic",
+    sideName: "BACK",
+    matchedCount: 3,
+    title: "Build Clean Full-Stack Flows",
     detail:
-      "I connect React interfaces with backend state and AI-assisted workflows—bringing three sides into sync.",
-    matchedSides: 3,
-    rotateX: 0,
-    rotateY: -180,
+      "I connect React UI, backend logic, and AI-assisted workflows to bring three sides into sync.",
+    rotX: 18,
+    rotY: -156,
   },
   {
     id: "04",
     pipCount: 11,
-    label: "04 · VERIFY (4/4 SIDES)",
-    title: "Test Edge Cases & Align Everything",
+    sideName: "LEFT",
+    matchedCount: 4,
+    title: "Handle Edge Cases & Errors",
     detail:
-      "I resolve edge cases, verify end-to-end behavior, and lock all four sides into alignment.",
-    matchedSides: 4,
-    rotateX: 0,
-    rotateY: 90,
+      "I trace failure paths, loading states, and validation so four sides hold firm.",
+    rotX: 18,
+    rotY: 114,
   },
   {
     id: "05",
     pipCount: 12,
-    label: "05 · SOLVED (4/4 MATCHED)",
-    title: "Production-Ready Solution Delivered",
+    sideName: "TOP",
+    matchedCount: 5,
+    title: "Refine Layout & Responsiveness",
     detail:
-      "All four sides matched—clean, tested, and deployed for reliable real-world performance.",
-    matchedSides: 4,
-    rotateX: -90,
-    rotateY: 0,
+      "I polish spacing, readability, and motion across screens—bringing five sides into alignment.",
+    rotX: -72,
+    rotY: 24,
   },
   {
-    id: "RY",
+    id: "06",
     pipCount: 12,
-    label: "RY · FULL-STACK SOLVER",
-    title: "Structured Thinking, Complete Execution",
+    sideName: "BOTTOM",
+    matchedCount: 6,
+    title: "All 6 Sides Matched — Solved",
     detail:
-      "Turning multi-layered technical challenges into balanced, working systems.",
-    matchedSides: 4,
-    rotateX: 90,
-    rotateY: 0,
+      "Every side aligned: tested, practical, and ready for real-world deployment.",
+    rotX: 108,
+    rotY: 24,
   },
 ];
 
 const PIP_COLORS = [
-  "#29231F", // Espresso
-  "#B99A68", // Gold
-  "#2D6A4F", // Forest Green
-  "#8B2635", // Wine Red
-  "#C07A28", // Warm Amber
-  "#3B5B6D", // Slate Blue
+  "#29231F",
+  "#B99A68",
+  "#2D6A4F",
+  "#8B2635",
+  "#C07A28",
+  "#3B5B6D",
 ];
 
 function MultiColorPips({ count }: { count: number }) {
-  // 4x3 grid (12 slots total) so 8 to 12 pips sit cleanly and symmetrically
-  const totalSlots = 12;
   const activeIndices = Array.from({ length: count }, (_, i) => i);
 
   return (
     <div className="grid h-14 w-20 grid-cols-4 grid-rows-3 place-items-center gap-1">
-      {Array.from({ length: totalSlots }).map((_, idx) => {
+      {Array.from({ length: 12 }).map((_, idx) => {
         const isActive = activeIndices.includes(idx);
         const color = PIP_COLORS[idx % PIP_COLORS.length];
         return (
           <span
             key={idx}
             style={{ backgroundColor: isActive ? color : "transparent" }}
-            className="h-2.5 w-2.5 rounded-full shadow-2xs transition-transform duration-300"
+            className="h-2.5 w-2.5 rounded-full"
           />
         );
       })}
@@ -123,7 +121,7 @@ function formatEatTime(date: Date): string {
 
 export function Hero() {
   const [eatTime, setEatTime] = useState<string>(() => formatEatTime(new Date()));
-  const [faceIndex, setFaceIndex] = useState<number>(0);
+  const [activeSideIdx, setActiveSideIdx] = useState<number>(0);
 
   useEffect(() => {
     const clockTimer = setInterval(() => {
@@ -133,23 +131,23 @@ export function Hero() {
   }, []);
 
   useEffect(() => {
-    const rollTimer = setInterval(() => {
-      setFaceIndex((prev) => (prev + 1) % DICE_FACES.length);
-    }, 3000);
-    return () => clearInterval(rollTimer);
+    const stepTimer = setInterval(() => {
+      setActiveSideIdx((prev) => (prev + 1) % SIX_SIDES.length);
+    }, 2600);
+    return () => clearInterval(stepTimer);
   }, []);
 
-  const currentFace = DICE_FACES[faceIndex];
-  const allFourMatched = currentFace.matchedSides === 4;
+  const currentSide = SIX_SIDES[activeSideIdx];
+  const allSixMatched = currentSide.matchedCount === 6;
 
-  // Half of cube size (152px / 2 = 76px)
+  // Half of cube size (148px / 2 = 74px)
   const faceTransforms = [
-    "rotateY(0deg) translateZ(76px)",
-    "rotateY(90deg) translateZ(76px)",
-    "rotateY(180deg) translateZ(76px)",
-    "rotateY(-90deg) translateZ(76px)",
-    "rotateX(90deg) translateZ(76px)",
-    "rotateX(-90deg) translateZ(76px)",
+    "rotateY(0deg) translateZ(74px)",
+    "rotateY(90deg) translateZ(74px)",
+    "rotateY(180deg) translateZ(74px)",
+    "rotateY(-90deg) translateZ(74px)",
+    "rotateX(90deg) translateZ(74px)",
+    "rotateX(-90deg) translateZ(74px)",
   ];
 
   return (
@@ -219,148 +217,109 @@ export function Hero() {
           </div>
         </motion.div>
 
-        {/* Right Side: Multi-Color 8-12 Pip 3D Dice + 4-Side Match Visualizer */}
+        {/* Right Side: Continuous 3D Rotating Dice + All 6 Sides Match */}
         <motion.div
           initial={{ opacity: 0, scale: 0.96 }}
           animate={{ opacity: 1, scale: 1 }}
           transition={{ duration: 0.6, delay: 0.1, ease: [0.22, 1, 0.36, 1] }}
-          className="flex flex-col items-center space-y-6 lg:col-span-5"
+          className="flex flex-col items-center space-y-7 lg:col-span-5"
         >
-          {/* 4-Side Match Frame around the 3D Dice */}
-          <div className="relative flex h-60 w-60 items-center justify-center">
-            {/* Top Side Bar (Side 1) */}
-            <div
-              className={`absolute top-1.5 h-1.5 w-28 rounded-full transition-colors duration-300 ${
-                currentFace.matchedSides >= 1
-                  ? "bg-[#2D6A4F]"
-                  : "bg-[#B99A68]/30"
-              }`}
-            />
-            {/* Right Side Bar (Side 2) */}
-            <div
-              className={`absolute right-1.5 h-28 w-1.5 rounded-full transition-colors duration-300 ${
-                currentFace.matchedSides >= 2
-                  ? "bg-[#B99A68]"
-                  : "bg-[#B99A68]/30"
-              }`}
-            />
-            {/* Bottom Side Bar (Side 3) */}
-            <div
-              className={`absolute bottom-1.5 h-1.5 w-28 rounded-full transition-colors duration-300 ${
-                currentFace.matchedSides >= 3
-                  ? "bg-[#8B2635]"
-                  : "bg-[#B99A68]/30"
-              }`}
-            />
-            {/* Left Side Bar (Side 4) */}
-            <div
-              className={`absolute left-1.5 h-28 w-1.5 rounded-full transition-colors duration-300 ${
-                currentFace.matchedSides >= 4
-                  ? "bg-[#29231F]"
-                  : "bg-[#B99A68]/30"
-              }`}
-            />
-
-            {/* 3D Perspective Container */}
-            <div
-              style={{ perspective: "950px" }}
-              className="flex h-44 w-44 items-center justify-center"
+          {/* Clean 3D Dice Cube */}
+          <div
+            onClick={() =>
+              setActiveSideIdx((prev) => (prev + 1) % SIX_SIDES.length)
+            }
+            role="button"
+            tabIndex={0}
+            onKeyDown={(e) => {
+              if (e.key === "Enter" || e.key === " ") {
+                e.preventDefault();
+                setActiveSideIdx((prev) => (prev + 1) % SIX_SIDES.length);
+              }
+            }}
+            title="3D problem-solving dice — click to cycle sides"
+            style={{ perspective: "900px" }}
+            className="flex h-52 w-52 cursor-pointer items-center justify-center focus:outline-none"
+          >
+            <motion.div
+              animate={{
+                rotateX: currentSide.rotX,
+                rotateY: currentSide.rotY,
+              }}
+              transition={{
+                duration: 0.95,
+                ease: [0.22, 1, 0.36, 1],
+              }}
+              style={{ transformStyle: "preserve-3d" }}
+              className="relative h-[148px] w-[148px]"
             >
-              <motion.button
-                type="button"
-                onClick={() =>
-                  setFaceIndex((prev) => (prev + 1) % DICE_FACES.length)
-                }
-                title="Click to roll next problem-solving step"
-                animate={{
-                  rotateX: currentFace.rotateX,
-                  rotateY: currentFace.rotateY,
-                }}
-                transition={{
-                  duration: 0.85,
-                  ease: [0.22, 1, 0.36, 1],
-                }}
-                style={{ transformStyle: "preserve-3d" }}
-                className="relative h-[152px] w-[152px] cursor-pointer focus:outline-none"
-              >
-                {DICE_FACES.map((face, idx) => (
-                  <div
-                    key={face.id}
-                    style={{
-                      transform: faceTransforms[idx],
-                      backfaceVisibility: "hidden",
-                    }}
-                    className={`absolute inset-0 flex flex-col items-center justify-between rounded-2xl border-2 p-3.5 shadow-md transition-colors ${
-                      face.matchedSides === 4
-                        ? "border-[#2D6A4F] bg-[#EFE8DC]"
-                        : "border-[#B99A68] bg-[#EFE8DC]"
-                    }`}
-                  >
-                    <div className="flex w-full items-center justify-between font-mono text-[10px] tracking-[0.16em]">
-                      <span className="text-[#B99A68]">{face.id}</span>
-                      <span className="text-[#2D6A4F]">
-                        {face.pipCount} PTS
-                      </span>
-                    </div>
-
-                    <MultiColorPips count={face.pipCount} />
-
-                    <span className="font-mono text-[9px] uppercase tracking-[0.18em] text-[#29231F]/80">
-                      {face.matchedSides === 4
-                        ? "4/4 MATCHED ✓"
-                        : `${face.matchedSides}/4 ALIGNING`}
-                    </span>
+              {SIX_SIDES.map((side, idx) => (
+                <div
+                  key={side.id}
+                  style={{
+                    transform: faceTransforms[idx],
+                    backfaceVisibility: "hidden",
+                  }}
+                  className={`absolute inset-0 flex flex-col items-center justify-between rounded-2xl border-2 bg-[#EFE8DC] p-3 shadow-md ${
+                    side.matchedCount === 6
+                      ? "border-[#2D6A4F]"
+                      : "border-[#B99A68]"
+                  }`}
+                >
+                  <div className="flex w-full items-center justify-between font-mono text-[10px]">
+                    <span className="text-[#B99A68]">{side.id}</span>
+                    <span className="text-[#2D6A4F]">{side.pipCount} PTS</span>
                   </div>
-                ))}
-              </motion.button>
-            </div>
+
+                  <MultiColorPips count={side.pipCount} />
+
+                  <span className="font-mono text-[9px] uppercase tracking-[0.16em] text-[#29231F]/80">
+                    {side.matchedCount}/6 {side.sideName}
+                  </span>
+                </div>
+              ))}
+            </motion.div>
           </div>
 
-          {/* 4-Side Status Badge + Matched Explanation */}
+          {/* 6-Side Match Status & Problem-Solving Explanation */}
           <div className="w-full max-w-sm border-t border-[#B99A68]/35 pt-4 text-center">
-            <div className="mb-2 flex items-center justify-center gap-2 font-mono text-[10px] uppercase tracking-[0.18em]">
+            <div className="mb-2 flex items-center justify-center font-mono text-[10px] uppercase tracking-[0.18em]">
               <span
-                className={`rounded-full px-2.5 py-0.5 ${
-                  allFourMatched
+                className={`rounded-full px-3 py-0.5 ${
+                  allSixMatched
                     ? "bg-[#2D6A4F] text-[#F6F0E6]"
-                    : "bg-[#EFE8DC] text-[#29231F]/75"
+                    : "bg-[#EFE8DC] text-[#29231F]/80"
                 }`}
               >
-                {allFourMatched
-                  ? "ALL 4 SIDES MATCHED · SOLVED"
-                  : `ALIGNING SIDES: ${currentFace.matchedSides} OF 4`}
+                {allSixMatched
+                  ? "ALL 6 SIDES MATCHED · SOLVED"
+                  : `MATCHING SIDES: ${currentSide.matchedCount} OF 6`}
               </span>
             </div>
 
             <p className="font-mono text-[11px] uppercase tracking-[0.2em] text-[#B99A68]">
-              HOW I SOLVE PROBLEMS · {currentFace.label}
+              HOW I SOLVE PROBLEMS · {currentSide.id} ({currentSide.sideName})
             </p>
 
-            <motion.div
-              key={currentFace.id}
-              initial={{ opacity: 0, y: 6 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.35 }}
-              className="mt-2 space-y-1.5"
-            >
+            <div className="mt-2 space-y-1.5">
               <h2 className="font-serif text-xl text-[#29231F]">
-                {currentFace.title}
+                {currentSide.title}
               </h2>
               <p className="text-xs leading-relaxed text-[#29231F]/80 sm:text-sm">
-                {currentFace.detail}
+                {currentSide.detail}
               </p>
-            </motion.div>
+            </div>
 
-            {/* 6-face selector dots */}
+            {/* 6-side selector dots */}
             <div className="mt-4 flex items-center justify-center gap-2">
-              {DICE_FACES.map((face, idx) => (
+              {SIX_SIDES.map((side, idx) => (
                 <button
-                  key={face.id}
+                  key={side.id}
                   type="button"
-                  onClick={() => setFaceIndex(idx)}
-                  aria-label={`Roll to ${face.label}`}
+                  onClick={() => setActiveSideIdx(idx)}
+                  aria-label={`Select side ${side.id}`}
                   className={`h-1.5 cursor-pointer rounded-full transition-all ${
-                    idx === activeIndex
+                    idx === activeSideIdx
                       ? "w-6 bg-[#2D6A4F]"
                       : "w-2 bg-[#B99A68]/50 hover:bg-[#B99A68]"
                   }`}
