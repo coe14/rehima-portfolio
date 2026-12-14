@@ -1,10 +1,25 @@
 import { useEffect, useState } from "react";
 import { motion } from "framer-motion";
 
-const TYPED_LINES = [
-  "Full-stack MERN & TypeScript systems built for clarity and speed.",
-  "Clean interfaces backed by structured APIs and thoughtful architecture.",
-  "Practical software engineered with modern tools and disciplined craft.",
+const PROBLEM_SOLVING_STEPS = [
+  {
+    step: "01 · DIAGNOSE",
+    title: "Break Down the Root Problem",
+    detail:
+      "I separate symptoms from root causes and map clear, practical requirements first.",
+  },
+  {
+    step: "02 · ARCHITECT",
+    title: "Structure Clean Full-Stack Logic",
+    detail:
+      "I design modular React, TypeScript, Node.js, and MongoDB flows that stay readable.",
+  },
+  {
+    step: "03 · VERIFY & SHIP",
+    title: "Test, Refine & Deliver reliably",
+    detail:
+      "I debug edge cases, polish UI details, and ship solutions that work in real use.",
+  },
 ];
 
 function formatEatTime(date: Date): string {
@@ -18,9 +33,7 @@ function formatEatTime(date: Date): string {
 
 export function Hero() {
   const [eatTime, setEatTime] = useState<string>(() => formatEatTime(new Date()));
-  const [lineIndex, setLineIndex] = useState<number>(0);
-  const [charIndex, setCharIndex] = useState<number>(0);
-  const [isDeleting, setIsDeleting] = useState<boolean>(false);
+  const [activeIndex, setActiveIndex] = useState<number>(0);
 
   useEffect(() => {
     const clockTimer = setInterval(() => {
@@ -30,36 +43,13 @@ export function Hero() {
   }, []);
 
   useEffect(() => {
-    const currentText = TYPED_LINES[lineIndex];
+    const cycleTimer = setInterval(() => {
+      setActiveIndex((prev) => (prev + 1) % PROBLEM_SOLVING_STEPS.length);
+    }, 2800);
+    return () => clearInterval(cycleTimer);
+  }, []);
 
-    if (!isDeleting && charIndex < currentText.length) {
-      const typingTimer = setTimeout(() => {
-        setCharIndex((prev) => prev + 1);
-      }, 42);
-      return () => clearTimeout(typingTimer);
-    }
-
-    if (!isDeleting && charIndex === currentText.length) {
-      const pauseTimer = setTimeout(() => {
-        setIsDeleting(true);
-      }, 1800);
-      return () => clearTimeout(pauseTimer);
-    }
-
-    if (isDeleting && charIndex > 0) {
-      const eraseTimer = setTimeout(() => {
-        setCharIndex((prev) => prev - 1);
-      }, 24);
-      return () => clearTimeout(eraseTimer);
-    }
-
-    if (isDeleting && charIndex === 0) {
-      setIsDeleting(false);
-      setLineIndex((prev) => (prev + 1) % TYPED_LINES.length);
-    }
-  }, [charIndex, isDeleting, lineIndex]);
-
-  const visibleTypedText = TYPED_LINES[lineIndex].slice(0, charIndex);
+  const currentStep = PROBLEM_SOLVING_STEPS[activeIndex];
 
   return (
     <section
@@ -128,37 +118,102 @@ export function Hero() {
           </div>
         </motion.div>
 
-        {/* Right Side: Clean Typewriter Editorial Column */}
+        {/* Right Side: Spinning RY Disc + How I Solve Problems */}
         <motion.div
-          initial={{ opacity: 0, y: 16 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6, delay: 0.12, ease: [0.22, 1, 0.36, 1] }}
-          className="lg:col-span-5"
+          initial={{ opacity: 0, scale: 0.96 }}
+          animate={{ opacity: 1, scale: 1 }}
+          transition={{ duration: 0.6, delay: 0.1, ease: [0.22, 1, 0.36, 1] }}
+          className="flex flex-col items-center space-y-6 lg:col-span-5"
         >
-          <div className="border-l border-[#B99A68]/60 py-2 pl-6 sm:pl-8">
-            <p className="font-mono text-[11px] uppercase tracking-[0.24em] text-[#B99A68]">
-              SIGNATURE NOTE
+          {/* Rotating RY Emblem Disc */}
+          <div className="relative flex h-60 w-60 items-center justify-center sm:h-64 sm:w-64">
+            <motion.svg
+              viewBox="0 0 260 260"
+              className="h-full w-full text-[#B99A68]"
+              animate={{ rotate: 360 }}
+              transition={{ duration: 24, repeat: Infinity, ease: "linear" }}
+              aria-hidden="true"
+            >
+              <circle
+                cx="130"
+                cy="130"
+                r="118"
+                fill="none"
+                stroke="currentColor"
+                strokeOpacity="0.45"
+                strokeWidth="1.2"
+                strokeDasharray="6 6"
+              />
+              <circle
+                cx="130"
+                cy="130"
+                r="96"
+                fill="none"
+                stroke="currentColor"
+                strokeOpacity="0.6"
+                strokeWidth="1"
+              />
+              <circle cx="130" cy="12" r="3.5" fill="currentColor" />
+              <circle cx="248" cy="130" r="3.5" fill="currentColor" />
+              <circle cx="130" cy="248" r="3.5" fill="currentColor" />
+              <circle cx="12" cy="130" r="3.5" fill="currentColor" />
+            </motion.svg>
+
+            <motion.button
+              type="button"
+              onClick={() =>
+                setActiveIndex((prev) => (prev + 1) % PROBLEM_SOLVING_STEPS.length)
+              }
+              whileHover={{ scale: 1.04 }}
+              whileTap={{ scale: 0.97 }}
+              title="Click to cycle problem-solving approach"
+              className="absolute flex h-36 w-36 cursor-pointer flex-col items-center justify-center rounded-full border border-[#B99A68]/75 bg-[#EFE8DC] text-center shadow-sm"
+            >
+              <span className="font-serif text-3xl tracking-wide text-[#29231F]">
+                RY
+              </span>
+              <span className="mt-1 font-mono text-[10px] uppercase tracking-[0.2em] text-[#29231F]/65">
+                SOLVE · BUILD
+              </span>
+            </motion.button>
+          </div>
+
+          {/* Problem-Solving Explanation synced with rotation */}
+          <div className="w-full max-w-sm border-t border-[#B99A68]/35 pt-4 text-center">
+            <p className="font-mono text-[11px] uppercase tracking-[0.2em] text-[#B99A68]">
+              HOW I SOLVE PROBLEMS · {currentStep.step}
             </p>
 
-            <div className="mt-4 min-h-[120px] sm:min-h-[136px]">
-              <p className="font-serif text-2xl italic leading-relaxed text-[#29231F] sm:text-3xl">
-                {visibleTypedText}
-                <motion.span
-                  aria-hidden="true"
-                  animate={{ opacity: [1, 0, 1] }}
-                  transition={{
-                    duration: 0.9,
-                    repeat: Infinity,
-                    ease: "linear",
-                  }}
-                  className="ml-0.5 inline-block h-6 w-[1.5px] translate-y-0.5 bg-[#B99A68]"
-                />
+            <motion.div
+              key={currentStep.step}
+              initial={{ opacity: 0, y: 6 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.35 }}
+              className="mt-2 space-y-1.5"
+            >
+              <h2 className="font-serif text-xl text-[#29231F]">
+                {currentStep.title}
+              </h2>
+              <p className="text-xs leading-relaxed text-[#29231F]/80 sm:text-sm">
+                {currentStep.detail}
               </p>
-            </div>
+            </motion.div>
 
-            <div className="mt-6 flex items-center justify-between border-t border-[#B99A68]/25 pt-4 font-mono text-xs text-[#29231F]/60">
-              <span>RY · PORTFOLIO</span>
-              <span>0{lineIndex + 1} / 0{TYPED_LINES.length}</span>
+            {/* Step indicators */}
+            <div className="mt-4 flex items-center justify-center gap-2">
+              {PROBLEM_SOLVING_STEPS.map((item, idx) => (
+                <button
+                  key={item.step}
+                  type="button"
+                  onClick={() => setActiveIndex(idx)}
+                  aria-label={`Show ${item.step}`}
+                  className={`h-1.5 cursor-pointer rounded-full transition-all ${
+                    idx === activeIndex
+                      ? "w-6 bg-[#29231F]"
+                      : "w-2 bg-[#B99A68]/50 hover:bg-[#B99A68]"
+                  }`}
+                />
+              ))}
             </div>
           </div>
         </motion.div>
