@@ -1,40 +1,44 @@
-import { useState } from "react";
+import { useMemo, useState } from "react";
 import { motion } from "framer-motion";
+import { ExternalLink, FolderGit2, X } from "lucide-react";
 
-type FilterCategory = "ALL" | "FULL_STACK" | "SYSTEMS_UI";
+type ProjectFilter = "ALL" | "MERN" | "DASHBOARDS";
 
 interface FeaturedProject {
   id: string;
-  number: string;
+  num: string;
   title: string;
+  category: Exclude<ProjectFilter, "ALL">;
   meta: string;
+  tagline: string;
   summary: string;
-  description: string;
   highlights: string[];
   stack: string[];
-  category: Exclude<FilterCategory, "ALL">;
   repoUrl: string;
-  liveUrl?: string;
+  demoUrl: string;
+  demoLabel: string;
 }
 
 interface CatalogProject {
   id: string;
-  number: string;
+  num: string;
   title: string;
-  domain: string;
+  tag: string;
   year: string;
-  url: string;
+  repoUrl: string;
+  demoUrl: string;
 }
 
 const FEATURED_PROJECTS: FeaturedProject[] = [
   {
     id: "afyahomecare",
-    number: "01",
+    num: "01",
     title: "AfyaHomeCare",
+    category: "MERN",
     meta: "FULL-STACK · 2026 · HOME HEALTHCARE PLATFORM",
-    summary:
+    tagline:
       "Full-stack web platform connecting patients with licensed doctors and nurses for in-home medical care",
-    description:
+    summary:
       "Built with a client frontend and Express backend to coordinate home healthcare requests, provider availability, and patient care workflows.",
     highlights: [
       "Structured full-stack architecture with React, TypeScript, Tailwind CSS, Node.js, Express, and MongoDB.",
@@ -48,17 +52,19 @@ const FEATURED_PROJECTS: FeaturedProject[] = [
       "Express",
       "MongoDB",
     ],
-    category: "FULL_STACK",
-    repoUrl: "https://github.com/coe14?tab=repositories",
+    repoUrl: "https://github.com/coe14",
+    demoUrl: "https://github.com/coe14?tab=repositories",
+    demoLabel: "Project Demo",
   },
   {
     id: "hudhud-restaurant",
-    number: "02",
+    num: "02",
     title: "HUDHUD Restaurant",
+    category: "MERN",
     meta: "FULL-STACK · 2026 · ONLINE ORDERING WEB APP",
-    summary:
+    tagline:
       "Full-stack restaurant ordering application with cart management, item mapping, and MongoDB Atlas persistence",
-    description:
+    summary:
       "Developed and deployed a complete restaurant ordering experience featuring menu item mapping, live cart state, and backend API persistence.",
     highlights: [
       "Engineered dynamic menu browsing and cart state management using React, TypeScript, and Tailwind CSS.",
@@ -73,279 +79,378 @@ const FEATURED_PROJECTS: FeaturedProject[] = [
       "MongoDB Atlas",
       "Vercel",
     ],
-    category: "FULL_STACK",
     repoUrl: "https://github.com/coe14/hudhud-restaurant",
+    demoUrl: "https://github.com/coe14/hudhud-restaurant#readme",
+    demoLabel: "Live Demo",
   },
   {
     id: "rim-car-rental",
-    number: "03",
+    num: "03",
     title: "RIM Car Rental",
+    category: "MERN",
     meta: "FULL-STACK · 2026 · VEHICLE RENTAL SYSTEM",
-    summary:
+    tagline:
       "Full-stack car rental platform backed by Express, Mongoose, and a seeded 20-vehicle inventory database",
-    description:
+    summary:
       "Collaborated on building a vehicle rental web application supporting fleet browsing, rental requests, and structured database records.",
     highlights: [
       "Built RESTful endpoints and Mongoose schemas paired with a seeded 20-vehicle database.",
       "Created a clean React interface for inspecting vehicles and managing rental bookings.",
     ],
     stack: ["React", "Express", "Mongoose", "MongoDB", "Node.js"],
-    category: "FULL_STACK",
-    repoUrl: "https://github.com/coe14?tab=repositories",
+    repoUrl: "https://github.com/coe14",
+    demoUrl: "https://github.com/coe14?tab=repositories",
+    demoLabel: "Project Demo",
   },
   {
     id: "merchant-pulse",
-    number: "04",
+    num: "04",
     title: "Merchant Pulse",
+    category: "DASHBOARDS",
     meta: "SYSTEMS & UI · 2026 · OPERATIONS DASHBOARD",
-    summary:
+    tagline:
       "React and TypeScript merchant dashboard for tracking orders, products, and customer activity",
-    description:
+    summary:
       "Designed and deployed a responsive merchant operations interface focused on fast order visibility, product tracking, and clear data hierarchy.",
     highlights: [
       "Built modular dashboard views in React and TypeScript for monitoring orders, products, and customers.",
       "Deployed on Vercel with attention to clean typography, spacing, and mobile/desktop responsiveness.",
     ],
     stack: ["React", "TypeScript", "Tailwind CSS", "Vercel"],
-    category: "SYSTEMS_UI",
     repoUrl: "https://github.com/coe14/merchant-plus",
+    demoUrl: "https://github.com/coe14/merchant-plus#readme",
+    demoLabel: "Live Demo",
   },
 ];
 
-const CATALOG_INDEX: CatalogProject[] = [
+const CATALOG_PROJECTS: CatalogProject[] = [
   {
     id: "ml-clustering",
-    number: "05",
+    num: "05",
     title: "ML Clustering Comparison Suite",
-    domain: "PYTHON ML",
+    tag: "PYTHON ML",
     year: "2026",
-    url: "https://github.com/coe14?tab=repositories",
+    repoUrl: "https://github.com/coe14",
+    demoUrl: "https://github.com/coe14?tab=repositories",
   },
   {
-    id: "noor-clock",
-    number: "06",
+    id: "noor-reminders",
+    num: "06",
     title: "Noor — Digital Clock & Reminders",
-    domain: "REACT UI",
+    tag: "REACT UI",
     year: "2026",
-    url: "https://github.com/coe14?tab=repositories",
+    repoUrl: "https://github.com/coe14",
+    demoUrl: "https://github.com/coe14?tab=repositories",
   },
   {
-    id: "hotel-booking",
-    number: "07",
+    id: "hotel-booking-ui",
+    num: "07",
     title: "Hotel Booking Interface",
-    domain: "TAILWIND UI",
+    tag: "TAILWIND UI",
     year: "2026",
-    url: "https://github.com/coe14?tab=repositories",
+    repoUrl: "https://github.com/coe14",
+    demoUrl: "https://github.com/coe14?tab=repositories",
   },
   {
-    id: "java-auth-uml",
-    number: "08",
+    id: "java-auth-system",
+    num: "08",
     title: "Java Auth System (Factory, State, Singleton)",
-    domain: "JAVA & UML",
+    tag: "JAVA & UML",
     year: "2026",
-    url: "https://github.com/coe14?tab=repositories",
+    repoUrl: "https://github.com/coe14",
+    demoUrl: "https://github.com/coe14?tab=repositories",
   },
 ];
 
 export function Projects() {
-  const [activeFilter, setActiveFilter] = useState<FilterCategory>("ALL");
+  const [filter, setFilter] = useState<ProjectFilter>("ALL");
+  const [previewProject, setPreviewProject] = useState<FeaturedProject | null>(
+    null
+  );
 
-  const visibleFeatured =
-    activeFilter === "ALL"
-      ? FEATURED_PROJECTS
-      : FEATURED_PROJECTS.filter((project) => project.category === activeFilter);
+  const visibleProjects = useMemo(() => {
+    if (filter === "ALL") return FEATURED_PROJECTS;
+    return FEATURED_PROJECTS.filter((project) => project.category === filter);
+  }, [filter]);
 
-  const filterButtons: { key: FilterCategory; label: string; count: number }[] = [
-    { key: "ALL", label: "All Works", count: FEATURED_PROJECTS.length },
-    {
-      key: "FULL_STACK",
-      label: "Full-Stack MERN",
-      count: FEATURED_PROJECTS.filter((p) => p.category === "FULL_STACK").length,
-    },
-    {
-      key: "SYSTEMS_UI",
-      label: "Dashboards & UI",
-      count: FEATURED_PROJECTS.filter((p) => p.category === "SYSTEMS_UI").length,
-    },
-  ];
+  const counts = useMemo(
+    () => ({
+      ALL: FEATURED_PROJECTS.length,
+      MERN: FEATURED_PROJECTS.filter((p) => p.category === "MERN").length,
+      DASHBOARDS: FEATURED_PROJECTS.filter((p) => p.category === "DASHBOARDS")
+        .length,
+    }),
+    []
+  );
 
   return (
     <section
       id="projects"
       className="relative border-t border-[#B99A68]/30 bg-[#F6F0E6] py-24 md:py-28"
     >
-      {/* Top subtle ornament */}
+      {/* Top subtle divider ornament */}
       <div className="pointer-events-none absolute left-1/2 top-0 -translate-x-1/2 -translate-y-1/2 bg-[#F6F0E6] px-3">
         <span className="block h-2.5 w-2.5 rotate-45 border border-[#B99A68]" />
       </div>
 
       <div className="mx-auto max-w-6xl px-6">
-        <motion.div
-          initial={{ opacity: 0, y: 18 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, amount: "some" }}
-          transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
-          className="grid gap-12 lg:grid-cols-12"
-        >
-          {/* Left Sticky Editorial Sidebar */}
+        <div className="grid gap-12 lg:grid-cols-12">
+          {/* Left Sticky Header & Filter Controls */}
           <div className="lg:col-span-4">
-            <div className="space-y-6 lg:sticky lg:top-24">
-              <div>
-                <p className="font-mono text-xs tracking-[0.2em] text-[#B99A68]">
-                  04
-                </p>
-                <h2 className="mt-2 font-serif text-4xl font-normal tracking-tight text-[#29231F] sm:text-5xl">
-                  Projects
-                </h2>
-              </div>
+            <div className="lg:sticky lg:top-24">
+              <p className="font-mono text-xs tracking-[0.2em] text-[#B99A68]">
+                04
+              </p>
+              <h2 className="mt-2 font-serif text-4xl font-normal tracking-tight text-[#29231F] sm:text-5xl">
+                Projects
+              </h2>
 
-              <div className="flex flex-col items-start space-y-2.5 border-l border-[#B99A68]/35 pl-4 text-sm">
-                {filterButtons.map((btn) => {
-                  const isActive = activeFilter === btn.key;
-                  return (
-                    <button
-                      key={btn.key}
-                      type="button"
-                      onClick={() => setActiveFilter(btn.key)}
-                      className={`text-left transition ${
-                        isActive
-                          ? "font-semibold text-[#29231F]"
-                          : "text-[#29231F]/60 hover:text-[#29231F]"
-                      }`}
-                    >
-                      <span>{btn.label}</span>
-                      <span className="ml-1.5 font-mono text-xs text-[#29231F]/55">
-                        ({btn.count})
-                      </span>
-                    </button>
-                  );
-                })}
+              <div className="mt-6 flex flex-col items-start gap-2 font-mono text-xs">
+                <button
+                  type="button"
+                  onClick={() => setFilter("ALL")}
+                  className={`cursor-pointer border-l-2 py-1 pl-3 text-left transition ${
+                    filter === "ALL"
+                      ? "border-[#29231F] font-semibold text-[#29231F]"
+                      : "border-transparent text-[#29231F]/65 hover:text-[#29231F]"
+                  }`}
+                >
+                  All Works ({counts.ALL})
+                </button>
+
+                <button
+                  type="button"
+                  onClick={() => setFilter("MERN")}
+                  className={`cursor-pointer border-l-2 py-1 pl-3 text-left transition ${
+                    filter === "MERN"
+                      ? "border-[#29231F] font-semibold text-[#29231F]"
+                      : "border-transparent text-[#29231F]/65 hover:text-[#29231F]"
+                  }`}
+                >
+                  Full-Stack MERN ({counts.MERN})
+                </button>
+
+                <button
+                  type="button"
+                  onClick={() => setFilter("DASHBOARDS")}
+                  className={`cursor-pointer border-l-2 py-1 pl-3 text-left transition ${
+                    filter === "DASHBOARDS"
+                      ? "border-[#29231F] font-semibold text-[#29231F]"
+                      : "border-transparent text-[#29231F]/65 hover:text-[#29231F]"
+                  }`}
+                >
+                  Dashboards &amp; UI ({counts.DASHBOARDS})
+                </button>
               </div>
             </div>
           </div>
 
-          {/* Right Detailed Project Cards + Catalog Index */}
-          <div className="space-y-14 lg:col-span-8">
-            <div className="divide-y divide-[#B99A68]/30">
-              {visibleFeatured.map((project, index) => (
-                <article
-                  key={project.id}
-                  className={`space-y-4 ${
-                    index === 0 ? "pb-12" : "py-12"
-                  }`}
-                >
-                  <div className="flex flex-wrap items-baseline justify-between gap-3">
-                    <div className="flex items-baseline gap-3">
-                      <span className="font-mono text-xs text-[#B99A68]">
-                        {project.number}
-                      </span>
-                      <h3 className="font-serif text-2xl font-normal text-[#29231F] sm:text-3xl">
-                        {project.title}
-                      </h3>
-                    </div>
-
-                    <span className="font-mono text-[11px] uppercase tracking-[0.16em] text-[#29231F]/60">
-                      {project.meta}
+          {/* Right Featured Projects List */}
+          <div className="space-y-12 lg:col-span-8">
+            {visibleProjects.map((project, idx) => (
+              <motion.article
+                key={project.id}
+                initial={{ opacity: 0, y: 16 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, amount: "some" }}
+                transition={{
+                  duration: 0.45,
+                  delay: idx * 0.05,
+                  ease: [0.22, 1, 0.36, 1],
+                }}
+                className="space-y-4 border-b border-[#B99A68]/30 pb-10"
+              >
+                <div className="flex flex-wrap items-baseline justify-between gap-2">
+                  <div className="flex items-baseline gap-3">
+                    <span className="font-mono text-xs text-[#B99A68]">
+                      {project.num}
                     </span>
+                    <h3 className="font-serif text-2xl font-normal text-[#29231F] sm:text-3xl">
+                      {project.title}
+                    </h3>
                   </div>
+                  <span className="font-mono text-[11px] uppercase tracking-[0.18em] text-[#29231F]/60">
+                    {project.meta}
+                  </span>
+                </div>
 
-                  {/* Left-bordered summary callout */}
-                  <blockquote className="border-l-2 border-[#B99A68] pl-4 text-sm leading-relaxed text-[#29231F]/90 sm:text-base">
-                    {project.summary}
-                  </blockquote>
-
-                  <p className="text-sm leading-relaxed text-[#29231F]/80">
-                    {project.description}
-                  </p>
-
-                  <ul className="space-y-2 text-sm leading-relaxed text-[#29231F]/80">
-                    {project.highlights.map((point) => (
-                      <li key={point} className="flex items-start gap-3">
-                        <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-[#B99A68]/75" />
-                        <span>{point}</span>
-                      </li>
-                    ))}
-                  </ul>
-
-                  <p className="pt-1 font-mono text-xs text-[#29231F]/60">
-                    {project.stack.join(" · ")}
-                  </p>
-
-                  <div className="flex flex-wrap items-center gap-5 pt-1 font-mono text-xs text-[#29231F]">
-                    {project.liveUrl && (
-                      <a
-                        href={project.liveUrl}
-                        target="_blank"
-                        rel="noreferrer"
-                        className="inline-flex items-center gap-1 border-b border-[#29231F]/40 pb-0.5 transition hover:border-[#29231F]"
-                      >
-                        <span>Launch Project</span>
-                        <span aria-hidden="true">↗</span>
-                      </a>
-                    )}
-
-                    <a
-                      href={project.repoUrl}
-                      target="_blank"
-                      rel="noreferrer"
-                      className="inline-flex items-center gap-1 text-[#29231F]/80 transition hover:text-[#29231F]"
-                    >
-                      <span>Source Code</span>
-                      <span aria-hidden="true">↗</span>
-                    </a>
-                  </div>
-                </article>
-              ))}
-            </div>
-
-            {/* Catalog Index Table */}
-            <div className="border-t border-[#B99A68]/35 pt-10">
-              <div className="mb-5 flex items-baseline justify-between">
-                <p className="font-mono text-xs uppercase tracking-[0.2em] text-[#29231F]/60">
-                  CATALOG INDEX
+                <p className="border-l-2 border-[#B99A68] pl-4 font-serif text-lg leading-snug text-[#29231F]">
+                  {project.tagline}
                 </p>
-                <p className="font-mono text-xs text-[#29231F]/55">
-                  {CATALOG_INDEX.length} additional builds
-                </p>
-              </div>
 
-              <div className="divide-y divide-[#B99A68]/20 border-t border-b border-[#B99A68]/20">
-                {CATALOG_INDEX.map((item) => (
+                <p className="text-sm leading-relaxed text-[#29231F]/80">
+                  {project.summary}
+                </p>
+
+                <ul className="space-y-1.5 text-sm text-[#29231F]/85">
+                  {project.highlights.map((item) => (
+                    <li key={item} className="flex items-start gap-2.5">
+                      <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-[#B99A68]" />
+                      <span>{item}</span>
+                    </li>
+                  ))}
+                </ul>
+
+                <div className="flex flex-wrap gap-x-3 gap-y-1 pt-1 font-mono text-xs text-[#29231F]/70">
+                  {project.stack.map((tech, tIdx) => (
+                    <span key={tech}>
+                      {tech}
+                      {tIdx < project.stack.length - 1 && (
+                        <span className="ml-3 text-[#B99A68]">·</span>
+                      )}
+                    </span>
+                  ))}
+                </div>
+
+                {/* Action Links: Repository & Demo */}
+                <div className="flex flex-wrap items-center gap-3 pt-2 font-mono text-xs">
                   <a
-                    key={item.id}
-                    href={item.url}
+                    href={project.repoUrl}
                     target="_blank"
                     rel="noreferrer"
-                    className="group flex items-center justify-between gap-4 py-4 transition hover:bg-[#EFE8DC]/60"
+                    className="inline-flex items-center gap-2 rounded-full border border-[#29231F]/30 bg-[#EFE8DC] px-4 py-2 text-[#29231F] transition hover:border-[#29231F] hover:bg-[#29231F] hover:text-[#F6F0E6]"
                   >
-                    <div className="flex items-baseline gap-4">
-                      <span className="font-mono text-xs text-[#29231F]/45">
-                        {item.number}
+                    <FolderGit2 className="h-3.5 w-3.5" />
+                    <span>Repository ↗</span>
+                  </a>
+
+                  <button
+                    type="button"
+                    onClick={() => setPreviewProject(project)}
+                    className="inline-flex cursor-pointer items-center gap-2 rounded-full border border-[#B99A68] bg-[#29231F] px-4 py-2 text-[#F6F0E6] transition hover:bg-[#2D6A4F] hover:border-[#2D6A4F]"
+                  >
+                    <ExternalLink className="h-3.5 w-3.5" />
+                    <span>{project.demoLabel}</span>
+                  </button>
+                </div>
+              </motion.article>
+            ))}
+
+            {/* Catalog Index with Repository & Demo Links */}
+            <div className="pt-4">
+              <div className="flex items-center justify-between border-b border-[#B99A68]/30 pb-3 font-mono text-xs text-[#29231F]/65">
+                <span className="uppercase tracking-[0.2em]">
+                  CATALOG INDEX
+                </span>
+                <span>{CATALOG_PROJECTS.length} additional builds</span>
+              </div>
+
+              <ul className="divide-y divide-[#B99A68]/25">
+                {CATALOG_PROJECTS.map((item) => (
+                  <li
+                    key={item.id}
+                    className="flex flex-col justify-between gap-3 py-4 transition hover:bg-[#EFE8DC]/50 sm:flex-row sm:items-center sm:px-3"
+                  >
+                    <div className="flex items-baseline gap-3">
+                      <span className="font-mono text-xs text-[#B99A68]">
+                        {item.num}
                       </span>
-                      <span className="font-serif text-lg text-[#29231F] group-hover:underline">
+                      <span className="font-serif text-lg text-[#29231F]">
                         {item.title}
                       </span>
                     </div>
 
-                    <div className="flex items-center gap-5 font-mono text-xs text-[#29231F]/65">
-                      <span className="hidden uppercase tracking-[0.14em] sm:inline">
-                        {item.domain}
-                      </span>
+                    <div className="flex flex-wrap items-center gap-4 font-mono text-xs text-[#29231F]/70">
+                      <span>{item.tag}</span>
                       <span>{item.year}</span>
-                      <span
-                        aria-hidden="true"
-                        className="text-[#29231F] transition group-hover:translate-x-0.5"
+                      <a
+                        href={item.repoUrl}
+                        target="_blank"
+                        rel="noreferrer"
+                        className="underline decoration-[#B99A68] underline-offset-4 transition hover:text-[#29231F]"
                       >
-                        ↗
-                      </span>
+                        Repo ↗
+                      </a>
+                      <a
+                        href={item.demoUrl}
+                        target="_blank"
+                        rel="noreferrer"
+                        className="underline decoration-[#2D6A4F] underline-offset-4 transition hover:text-[#2D6A4F]"
+                      >
+                        Demo ↗
+                      </a>
                     </div>
-                  </a>
+                  </li>
                 ))}
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      {/* Quick Demo Overview Modal */}
+      {previewProject && (
+        <div
+          role="dialog"
+          aria-modal="true"
+          aria-label={`${previewProject.title} Demo Overview`}
+          className="fixed inset-0 z-50 flex items-center justify-center bg-[#29231F]/60 p-4 backdrop-blur-2xs"
+          onClick={() => setPreviewProject(null)}
+        >
+          <div
+            className="w-full max-w-lg rounded-2xl border border-[#B99A68] bg-[#F6F0E6] p-6 text-[#29231F] shadow-xl"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <div className="flex items-start justify-between gap-4 border-b border-[#B99A68]/30 pb-4">
+              <div>
+                <p className="font-mono text-[11px] uppercase tracking-[0.2em] text-[#B99A68]">
+                  {previewProject.num} · {previewProject.demoLabel}
+                </p>
+                <h3 className="mt-1 font-serif text-2xl text-[#29231F]">
+                  {previewProject.title}
+                </h3>
+              </div>
+              <button
+                type="button"
+                onClick={() => setPreviewProject(null)}
+                aria-label="Close demo preview"
+                className="cursor-pointer rounded-lg border border-[#B99A68]/40 p-1.5 text-[#29231F]/75 transition hover:bg-[#EFE8DC] hover:text-[#29231F]"
+              >
+                <X className="h-4 w-4" />
+              </button>
+            </div>
+
+            <div className="mt-4 space-y-4">
+              <p className="font-serif text-base leading-relaxed text-[#29231F]">
+                {previewProject.tagline}
+              </p>
+              <p className="text-sm leading-relaxed text-[#29231F]/80">
+                {previewProject.summary}
+              </p>
+
+              <div className="rounded-xl border border-[#B99A68]/30 bg-[#EFE8DC] p-4">
+                <p className="font-mono text-[11px] uppercase tracking-[0.18em] text-[#2D6A4F]">
+                  KEY WORKFLOW HIGHLIGHTS
+                </p>
+                <ul className="mt-2 space-y-1.5 text-xs leading-relaxed text-[#29231F]/85 sm:text-sm">
+                  {previewProject.highlights.map((h) => (
+                    <li key={h}>• {h}</li>
+                  ))}
+                </ul>
+              </div>
+
+              <div className="flex flex-wrap items-center justify-end gap-3 pt-2 font-mono text-xs">
+                <a
+                  href={previewProject.repoUrl}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="inline-flex items-center gap-1.5 rounded-full border border-[#29231F]/35 bg-[#EFE8DC] px-4 py-2 text-[#29231F] transition hover:border-[#29231F]"
+                >
+                  <span>Open Repository ↗</span>
+                </a>
+                <a
+                  href={previewProject.demoUrl}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="inline-flex items-center gap-1.5 rounded-full bg-[#29231F] px-4 py-2 text-[#F6F0E6] transition hover:bg-[#2D6A4F]"
+                >
+                  <span>Launch Preview ↗</span>
+                </a>
               </div>
             </div>
           </div>
-        </motion.div>
-      </div>
+        </div>
+      )}
     </section>
   );
 }
