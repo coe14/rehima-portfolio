@@ -1,26 +1,105 @@
 import { useEffect, useState } from "react";
 import { motion } from "framer-motion";
 
-const PROBLEM_SOLVING_STEPS = [
+interface DiceFace {
+  id: string;
+  pips: number;
+  label: string;
+  title: string;
+  detail: string;
+  rotateX: number;
+  rotateY: number;
+}
+
+const DICE_FACES: DiceFace[] = [
   {
-    step: "01 · DIAGNOSE",
-    title: "Break Down the Root Problem",
+    id: "01",
+    pips: 1,
+    label: "01 · DIAGNOSE",
+    title: "Understand the Root Problem",
     detail:
-      "I separate symptoms from root causes and map clear, practical requirements first.",
+      "I break down ambiguous ideas into clear requirements and identify the real bottleneck first.",
+    rotateX: 0,
+    rotateY: 0,
   },
   {
-    step: "02 · ARCHITECT",
-    title: "Structure Clean Full-Stack Logic",
+    id: "02",
+    pips: 2,
+    label: "02 · ARCHITECT",
+    title: "Structure Clean Full-Stack Flows",
     detail:
-      "I design modular React, TypeScript, Node.js, and MongoDB flows that stay readable.",
+      "I design modular React, TypeScript, Node.js, and MongoDB systems that stay scalable and readable.",
+    rotateX: 0,
+    rotateY: -90,
   },
   {
-    step: "03 · VERIFY & SHIP",
-    title: "Test, Refine & Deliver reliably",
+    id: "03",
+    pips: 3,
+    label: "03 · BUILD",
+    title: "Engineer with Precision & Speed",
     detail:
-      "I debug edge cases, polish UI details, and ship solutions that work in real use.",
+      "I combine modern full-stack craft with AI-assisted workflows while verifying every line of logic.",
+    rotateX: 0,
+    rotateY: -180,
+  },
+  {
+    id: "04",
+    pips: 4,
+    label: "04 · REFINE",
+    title: "Debug Edge Cases & Polish UI",
+    detail:
+      "I test edge cases thoroughly and refine typography, responsiveness, and user interaction.",
+    rotateX: 0,
+    rotateY: 90,
+  },
+  {
+    id: "05",
+    pips: 5,
+    label: "05 · SHIP",
+    title: "Deliver Production-Ready Results",
+    detail:
+      "I deploy reliable web platforms ready for real users, teams, and continuous iteration.",
+    rotateX: -90,
+    rotateY: 0,
+  },
+  {
+    id: "RY",
+    pips: 6,
+    label: "RY · SOLVE & BUILD",
+    title: "End-to-End Problem Solver",
+    detail:
+      "From concept to deployment—turning complex operational challenges into clean digital tools.",
+    rotateX: 90,
+    rotateY: 0,
   },
 ];
+
+function DicePips({ count }: { count: number }) {
+  // 3x3 grid positions (0..8)
+  const activePositions: Record<number, number[]> = {
+    1: [4],
+    2: [0, 8],
+    3: [0, 4, 8],
+    4: [0, 2, 6, 8],
+    5: [0, 2, 4, 6, 8],
+    6: [0, 2, 3, 5, 6, 8],
+  };
+
+  const active = activePositions[count] ?? [4];
+
+  return (
+    <div className="grid h-12 w-12 grid-cols-3 grid-rows-3 place-items-center">
+      {Array.from({ length: 9 }).map((_, idx) => (
+        <span
+          key={idx}
+          className={`h-2 w-2 rounded-full ${
+            active.includes(idx) ? "bg-[#29231F]" : "bg-transparent"
+          }`}
+        />
+      ))}
+    </div>
+  );
+}
 
 function formatEatTime(date: Date): string {
   return new Intl.DateTimeFormat("en-GB", {
@@ -33,7 +112,7 @@ function formatEatTime(date: Date): string {
 
 export function Hero() {
   const [eatTime, setEatTime] = useState<string>(() => formatEatTime(new Date()));
-  const [activeIndex, setActiveIndex] = useState<number>(0);
+  const [faceIndex, setFaceIndex] = useState<number>(0);
 
   useEffect(() => {
     const clockTimer = setInterval(() => {
@@ -43,13 +122,23 @@ export function Hero() {
   }, []);
 
   useEffect(() => {
-    const cycleTimer = setInterval(() => {
-      setActiveIndex((prev) => (prev + 1) % PROBLEM_SOLVING_STEPS.length);
-    }, 2800);
-    return () => clearInterval(cycleTimer);
+    const rollTimer = setInterval(() => {
+      setFaceIndex((prev) => (prev + 1) % DICE_FACES.length);
+    }, 3000);
+    return () => clearInterval(rollTimer);
   }, []);
 
-  const currentStep = PROBLEM_SOLVING_STEPS[activeIndex];
+  const currentFace = DICE_FACES[faceIndex];
+
+  // Half of cube size (144px / 2 = 72px)
+  const faceTransforms = [
+    "rotateY(0deg) translateZ(72px)",
+    "rotateY(90deg) translateZ(72px)",
+    "rotateY(180deg) translateZ(72px)",
+    "rotateY(-90deg) translateZ(72px)",
+    "rotateX(90deg) translateZ(72px)",
+    "rotateX(-90deg) translateZ(72px)",
+  ];
 
   return (
     <section
@@ -118,97 +207,89 @@ export function Hero() {
           </div>
         </motion.div>
 
-        {/* Right Side: Spinning RY Disc + How I Solve Problems */}
+        {/* Right Side: Interactive 3D Rotating Dice + Matched Problem-Solving */}
         <motion.div
           initial={{ opacity: 0, scale: 0.96 }}
           animate={{ opacity: 1, scale: 1 }}
           transition={{ duration: 0.6, delay: 0.1, ease: [0.22, 1, 0.36, 1] }}
-          className="flex flex-col items-center space-y-6 lg:col-span-5"
+          className="flex flex-col items-center space-y-8 lg:col-span-5"
         >
-          {/* Rotating RY Emblem Disc */}
-          <div className="relative flex h-60 w-60 items-center justify-center sm:h-64 sm:w-64">
-            <motion.svg
-              viewBox="0 0 260 260"
-              className="h-full w-full text-[#B99A68]"
-              animate={{ rotate: 360 }}
-              transition={{ duration: 24, repeat: Infinity, ease: "linear" }}
-              aria-hidden="true"
-            >
-              <circle
-                cx="130"
-                cy="130"
-                r="118"
-                fill="none"
-                stroke="currentColor"
-                strokeOpacity="0.45"
-                strokeWidth="1.2"
-                strokeDasharray="6 6"
-              />
-              <circle
-                cx="130"
-                cy="130"
-                r="96"
-                fill="none"
-                stroke="currentColor"
-                strokeOpacity="0.6"
-                strokeWidth="1"
-              />
-              <circle cx="130" cy="12" r="3.5" fill="currentColor" />
-              <circle cx="248" cy="130" r="3.5" fill="currentColor" />
-              <circle cx="130" cy="248" r="3.5" fill="currentColor" />
-              <circle cx="12" cy="130" r="3.5" fill="currentColor" />
-            </motion.svg>
-
+          {/* 3D Perspective Container */}
+          <div
+            style={{ perspective: "900px" }}
+            className="flex h-48 w-48 items-center justify-center"
+          >
             <motion.button
               type="button"
               onClick={() =>
-                setActiveIndex((prev) => (prev + 1) % PROBLEM_SOLVING_STEPS.length)
+                setFaceIndex((prev) => (prev + 1) % DICE_FACES.length)
               }
-              whileHover={{ scale: 1.04 }}
-              whileTap={{ scale: 0.97 }}
-              title="Click to cycle problem-solving approach"
-              className="absolute flex h-36 w-36 cursor-pointer flex-col items-center justify-center rounded-full border border-[#B99A68]/75 bg-[#EFE8DC] text-center shadow-sm"
+              title="Click to roll next problem-solving step"
+              animate={{
+                rotateX: currentFace.rotateX,
+                rotateY: currentFace.rotateY,
+              }}
+              transition={{
+                duration: 0.85,
+                ease: [0.22, 1, 0.36, 1],
+              }}
+              style={{ transformStyle: "preserve-3d" }}
+              className="relative h-36 w-36 cursor-pointer focus:outline-none"
             >
-              <span className="font-serif text-3xl tracking-wide text-[#29231F]">
-                RY
-              </span>
-              <span className="mt-1 font-mono text-[10px] uppercase tracking-[0.2em] text-[#29231F]/65">
-                SOLVE · BUILD
-              </span>
+              {DICE_FACES.map((face, idx) => (
+                <div
+                  key={face.id}
+                  style={{
+                    transform: faceTransforms[idx],
+                    backfaceVisibility: "hidden",
+                  }}
+                  className="absolute inset-0 flex flex-col items-center justify-between rounded-2xl border border-[#B99A68] bg-[#EFE8DC] p-3.5 shadow-md"
+                >
+                  <span className="font-mono text-[10px] tracking-[0.2em] text-[#B99A68]">
+                    {face.id}
+                  </span>
+
+                  <DicePips count={face.pips} />
+
+                  <span className="font-mono text-[9px] uppercase tracking-[0.18em] text-[#29231F]/75">
+                    {face.id === "RY" ? "REHIMA YESUF" : "SOLVE · BUILD"}
+                  </span>
+                </div>
+              ))}
             </motion.button>
           </div>
 
-          {/* Problem-Solving Explanation synced with rotation */}
+          {/* Matched Explanation Panel synced to active Dice Face */}
           <div className="w-full max-w-sm border-t border-[#B99A68]/35 pt-4 text-center">
             <p className="font-mono text-[11px] uppercase tracking-[0.2em] text-[#B99A68]">
-              HOW I SOLVE PROBLEMS · {currentStep.step}
+              HOW I SOLVE PROBLEMS · {currentFace.label}
             </p>
 
             <motion.div
-              key={currentStep.step}
+              key={currentFace.id}
               initial={{ opacity: 0, y: 6 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.35 }}
               className="mt-2 space-y-1.5"
             >
               <h2 className="font-serif text-xl text-[#29231F]">
-                {currentStep.title}
+                {currentFace.title}
               </h2>
               <p className="text-xs leading-relaxed text-[#29231F]/80 sm:text-sm">
-                {currentStep.detail}
+                {currentFace.detail}
               </p>
             </motion.div>
 
-            {/* Step indicators */}
+            {/* 6-face selector dots */}
             <div className="mt-4 flex items-center justify-center gap-2">
-              {PROBLEM_SOLVING_STEPS.map((item, idx) => (
+              {DICE_FACES.map((face, idx) => (
                 <button
-                  key={item.step}
+                  key={face.id}
                   type="button"
-                  onClick={() => setActiveIndex(idx)}
-                  aria-label={`Show ${item.step}`}
+                  onClick={() => setFaceIndex(idx)}
+                  aria-label={`Roll to ${face.label}`}
                   className={`h-1.5 cursor-pointer rounded-full transition-all ${
-                    idx === activeIndex
+                    idx === faceIndex
                       ? "w-6 bg-[#29231F]"
                       : "w-2 bg-[#B99A68]/50 hover:bg-[#B99A68]"
                   }`}
